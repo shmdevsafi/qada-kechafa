@@ -1,0 +1,132 @@
+[build]
+command = "npm run build:client"
+functions = "netlify/functions"
+publish = "dist/spa"
+
+
+[functions]
+node_bundler = "esbuild"
+included_files = ["server/assets/fonts/**"]
+external_node_modules = ["bidi-js", "arabic-reshaper", "pdfkit"]
+
+# Chaque préfixe /api est servi par sa propre fonction : une fonction en
+# panne ne bloque plus les autres. Les règles précises doivent précéder
+# les règles génériques (Netlify applique la première qui correspond).
+[[redirects]]
+force = true
+from = "/api/ping"
+status = 200
+to = "/.netlify/functions/api"
+
+[[redirects]]
+force = true
+from = "/api/auth/login"
+status = 200
+to = "/.netlify/functions/auth-login"
+
+[[redirects]]
+force = true
+from = "/api/auth/register"
+status = 200
+to = "/.netlify/functions/auth-register"
+
+[[redirects]]
+force = true
+from = "/api/auth/send-verification-pin"
+status = 200
+to = "/.netlify/functions/send-email"
+
+[[redirects]]
+force = true
+from = "/api/auth/verify-email-pin"
+status = 200
+to = "/.netlify/functions/send-email"
+
+[[redirects]]
+force = true
+from = "/api/members/send-documents"
+status = 200
+to = "/.netlify/functions/send-email"
+
+[[redirects]]
+force = true
+from = "/api/ai/sequence-report"
+status = 200
+to = "/.netlify/functions/sequence-report"
+
+[[redirects]]
+force = true
+from = "/api/offline/*"
+status = 200
+to = "/.netlify/functions/field-access/:splat"
+
+[[redirects]]
+force = true
+from = "/api/data/*"
+status = 200
+to = "/.netlify/functions/data/:splat"
+
+[[redirects]]
+force = true
+from = "/api/members/*"
+status = 200
+to = "/.netlify/functions/members/:splat"
+
+[[redirects]]
+force = true
+from = "/api/membership/*"
+status = 200
+to = "/.netlify/functions/members/:splat"
+
+[[redirects]]
+force = true
+from = "/api/pending-registrations/*"
+status = 200
+to = "/.netlify/functions/pending-registrations/:splat"
+
+[[redirects]]
+force = true
+from = "/api/documents/*"
+status = 200
+to = "/.netlify/functions/documents/:splat"
+
+[[redirects]]
+force = true
+from = "/api/sessions/*"
+status = 200
+to = "/.netlify/functions/sessions/:splat"
+
+[[redirects]]
+force = true
+from = "/api/attendance/*"
+status = 200
+to = "/.netlify/functions/attendance/:splat"
+
+[[redirects]]
+force = true
+from = "/api/badges/*"
+status = 200
+to = "/.netlify/functions/badges/:splat"
+
+[[redirects]]
+force = true
+from = "/api/ai/*"
+status = 200
+to = "/.netlify/functions/ai/:splat"
+
+[[redirects]]
+force = true
+from = "/api/*"
+status = 200
+to = "/.netlify/functions/api/:splat"
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://cdn.builder.io https://*.supabase.co; media-src 'self' https://*.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; form-action 'self'"
