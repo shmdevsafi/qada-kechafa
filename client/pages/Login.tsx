@@ -60,16 +60,16 @@ export default function Login() {
       const newFieldErrors: FieldErrors = {};
 
       if (!trimmedFirstName) {
-        newFieldErrors.firstName = 'Le prénom est requis';
+        newFieldErrors.firstName = 'الاسم الأول مطلوب';
       }
       if (!trimmedLastName) {
-        newFieldErrors.lastName = 'Le nom est requis';
+        newFieldErrors.lastName = 'اسم العائلة مطلوب';
       }
       if (!trimmedCin) {
-        newFieldErrors.cin = 'Le CIN est requis';
+        newFieldErrors.cin = 'رقم البطاقة الوطنية مطلوب';
       }
       if (!trimmedPassword) {
-        newFieldErrors.password = 'Le mot de passe est requis';
+        newFieldErrors.password = 'كلمة المرور مطلوبة';
       }
 
       if (Object.keys(newFieldErrors).length > 0) {
@@ -120,13 +120,13 @@ export default function Login() {
             data.first_name.trim().toLowerCase() !==
             trimmedFirstName.toLowerCase()
           ) {
-            newErrors.firstName = 'Le prénom ne correspond pas au CIN';
+            newErrors.firstName = 'الاسم الأول لا يطابق رقم البطاقة الوطنية';
           }
           if (
             data.last_name.trim().toLowerCase() !==
             trimmedLastName.toLowerCase()
           ) {
-            newErrors.lastName = 'Le nom ne correspond pas au CIN';
+            newErrors.lastName = 'اسم العائلة لا يطابق رقم البطاقة الوطنية';
           }
           setFieldErrors(newErrors);
           console.log('[DEBUG LOGIN] Erreur: nom/prénom ne correspondent pas');
@@ -150,7 +150,7 @@ export default function Login() {
         navigate('/dashboard');
       }
     } catch (err) {
-      setError('Erreur de connexion. Veuillez réessayer.');
+      setError('خطأ في الاتصال. يرجى المحاولة مرة أخرى.');
       console.error('[ERROR LOGIN]', err);
     } finally {
       setIsLoading(false);
@@ -169,9 +169,9 @@ export default function Login() {
               className="w-24 h-24 mx-auto mb-4"
             />
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              Portail des Chefs
+              بوابة القادة
             </h1>
-            <p className="text-gray-600">Connexion à votre compte</p>
+            <p className="text-gray-600">تسجيل الدخول إلى حسابك</p>
           </div>
 
           {/* General Error Message */}
@@ -191,7 +191,7 @@ export default function Login() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Nom *
+                  اسم العائلة *
                 </label>
                 <input
                   type="text"
@@ -199,7 +199,7 @@ export default function Login() {
                   onChange={(e) =>
                     handleFieldChange('lastName', e.target.value)
                   }
-                  placeholder="Dupont"
+                  placeholder="مثال: العلمي"
                   className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition ${
                     fieldErrors.lastName
                       ? 'border-red-500 focus:ring-red-500'
@@ -215,7 +215,7 @@ export default function Login() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Prénom *
+                  الاسم الأول *
                 </label>
                 <input
                   type="text"
@@ -223,7 +223,7 @@ export default function Login() {
                   onChange={(e) =>
                     handleFieldChange('firstName', e.target.value)
                   }
-                  placeholder="Jean"
+                  placeholder="مثال: يوسف"
                   className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition ${
                     fieldErrors.firstName
                       ? 'border-red-500 focus:ring-red-500'
@@ -242,19 +242,19 @@ export default function Login() {
             {/* CIN */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Numéro CIN *
+                رقم البطاقة الوطنية *
               </label>
               <div className="relative">
                 <IdCard
-                  className="absolute left-3 top-3 text-gray-400"
+                  className="absolute start-3 top-3 text-gray-400"
                   size={20}
                 />
                 <input
                   type="text"
                   value={cin}
                   onChange={(e) => handleFieldChange('cin', e.target.value)}
-                  placeholder="Votre numéro CIN"
-                  className={`w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition ${
+                  placeholder="أدخل رقم بطاقتك الوطنية"
+                  className={`w-full ps-10 pe-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition ${
                     fieldErrors.cin
                       ? 'border-red-500 focus:ring-red-500'
                       : 'border-gray-300 focus:ring-shm-red'
@@ -270,11 +270,11 @@ export default function Login() {
             {/* Password */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Mot de passe *
+                كلمة المرور *
               </label>
               <div className="relative">
                 <Lock
-                  className="absolute left-3 top-3 text-gray-400"
+                  className="absolute start-3 top-3 text-gray-400"
                   size={20}
                 />
                 <input
@@ -284,7 +284,7 @@ export default function Login() {
                     handleFieldChange('password', e.target.value)
                   }
                   placeholder="••••••••"
-                  className={`w-full pl-10 pr-10 py-2 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition ${
+                  className={`w-full ps-10 pe-10 py-2 border rounded-lg focus:ring-2 focus:border-transparent outline-none transition ${
                     fieldErrors.password
                       ? 'border-red-500 focus:ring-red-500'
                       : 'border-gray-300 focus:ring-shm-red'
@@ -294,9 +294,9 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3 text-gray-600 hover:text-gray-900 transition-colors"
+                  className="absolute end-3 top-3 text-gray-600 hover:text-gray-900 transition-colors"
                   aria-label={
-                    showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                    showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'
                   }
                 >
                   {showPassword ? (
@@ -323,7 +323,7 @@ export default function Login() {
                 className="h-4 w-4 rounded border-gray-300 text-shm-red focus:ring-shm-red"
               />
               <label htmlFor="rememberMe" className="text-sm text-gray-600 select-none">
-                Se souvenir de moi (rester connecté 21 jours)
+                تذكّرني (البقاء متصلاً لمدة 21 يوماً)
               </label>
             </div>
 
@@ -333,25 +333,25 @@ export default function Login() {
               disabled={isLoading}
               className="w-full bg-gradient-to-r from-shm-red to-shm-purple text-white font-semibold py-2 px-4 rounded-lg hover:shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? 'Connexion en cours...' : 'Se connecter'}
+              {isLoading ? 'جارٍ تسجيل الدخول...' : 'تسجيل الدخول'}
             </button>
           </form>
 
           {/* Links */}
           <div className="mt-6 space-y-4">
             <div className="text-center text-xs text-gray-500">
-              <p>Vous avez oublié votre mot de passe?</p>
-              <p className="mt-1">Contactez votre administrateur SHM</p>
+              <p>نسيت كلمة المرور؟</p>
+              <p className="mt-1">تواصل مع مسؤول SHM</p>
             </div>
 
             <div className="pt-4 border-t border-gray-200 text-center">
               <p className="text-gray-600 text-sm">
-                Nouveau chef ?{' '}
+                قائد جديد؟{' '}
                 <Link
                   to="/signup"
                   className="font-semibold text-shm-red hover:text-shm-purple transition-colors"
                 >
-                  Créer un compte
+                  إنشاء حساب
                 </Link>
               </p>
               </div>
@@ -366,7 +366,7 @@ export default function Login() {
               className="flex items-center justify-center gap-2 w-full bg-white border-2 border-shm-red/30 text-shm-red font-semibold py-2.5 px-4 rounded-lg hover:bg-shm-red/5 hover:border-shm-red transition-all duration-200"
             >
               <WifiOff size={18} />
-              Sur le terrain, sans connexion ?
+              في الميدان، بدون اتصال؟
             </Link>
           </div>
       </div>
