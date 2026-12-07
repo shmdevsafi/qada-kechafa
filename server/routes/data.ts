@@ -149,6 +149,10 @@ router.get("/account", async (req, res) => {
 
 const updateAccountSchema = z
   .object({
+    cin: z.string().trim().min(1).optional(),
+    first_name: z.string().trim().min(1).optional(),
+    last_name: z.string().trim().min(1).optional(),
+    date_of_birth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
     phone: z.string().trim().min(1).optional(),
     email: z.string().trim().email().optional(),
   })

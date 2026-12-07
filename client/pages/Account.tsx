@@ -197,18 +197,31 @@ function EditAccountModal({
   onClose: () => void;
   onSaved: (updated: ChefProfile) => void;
 }) {
-  const [phone, setPhone] = useState(profile.phone || '');
-  const [email, setEmail] = useState(profile.email || '');
+  const [form, setForm] = useState({
+    last_name: profile.last_name || '',
+    first_name: profile.first_name || '',
+    cin: profile.cin || '',
+    date_of_birth: profile.date_of_birth ? profile.date_of_birth.slice(0, 10) : '',
+    phone: profile.phone || '',
+    email: profile.email || '',
+  });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const updateField = (key: keyof typeof form, value: string) =>
+    setForm((prev) => ({ ...prev, [key]: value }));
 
   const handleSave = async () => {
     setSaving(true);
     setError(null);
     try {
       const updated = await mutateData<ChefProfile>('/account', 'PATCH', {
-        phone: phone.trim(),
-        email: email.trim(),
+        last_name: form.last_name.trim(),
+        first_name: form.first_name.trim(),
+        cin: form.cin.trim(),
+        date_of_birth: form.date_of_birth || null,
+        phone: form.phone.trim(),
+        email: form.email.trim(),
       });
       onSaved(updated);
       toast({ title: 'تم تحديث الملف الشخصي', description: 'تم حفظ معلوماتك.' });
@@ -221,7 +234,7 @@ function EditAccountModal({
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-bold text-gray-900">تعديل معلوماتي</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
@@ -229,16 +242,45 @@ function EditAccountModal({
           </button>
         </div>
 
-        <p className="text-xs text-gray-500 mb-4">
-          يمكن تعديل الهاتف والبريد الإلكتروني فقط من هنا. أما باقي بيانات ملفك (الاسم ورقم البطاقة) فتواصل مع المسؤول.
-        </p>
-
         <div className="space-y-4 mb-6">
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1">اسم العائلة</label>
+            <input
+              value={form.last_name}
+              onChange={(e) => updateField('last_name', e.target.value)}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1">الاسم الأول</label>
+            <input
+              value={form.first_name}
+              onChange={(e) => updateField('first_name', e.target.value)}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1">رقم البطاقة الوطنية</label>
+            <input
+              value={form.cin}
+              onChange={(e) => updateField('cin', e.target.value)}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-500 mb-1">تاريخ الميلاد</label>
+            <input
+              type="date"
+              value={form.date_of_birth}
+              onChange={(e) => updateField('date_of_birth', e.target.value)}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
+            />
+          </div>
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1">الهاتف</label>
             <input
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              value={form.phone}
+              onChange={(e) => updateField('phone', e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
             />
           </div>
@@ -246,8 +288,8 @@ function EditAccountModal({
             <label className="block text-xs font-medium text-gray-500 mb-1">البريد الإلكتروني</label>
             <input
               type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={form.email}
+              onChange={(e) => updateField('email', e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
             />
           </div>
