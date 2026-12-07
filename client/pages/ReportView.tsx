@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Download, ArrowLeft, AlertCircle, ExternalLink } from 'lucide-react';
+import { Download, ArrowRight, AlertCircle, ExternalLink } from 'lucide-react';
 import { fetchData } from '../lib/api';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -28,21 +28,21 @@ interface Report {
 }
 
 const fields: { key: keyof Report; label: string }[] = [
-  { key: 'location', label: 'Lieu' },
-  { key: 'time', label: 'Heure' },
-  { key: 'objective', label: 'Objectif' },
-  { key: 'participants_boys', label: 'Participants garçons' },
-  { key: 'participants_girls', label: 'Participants filles' },
-  { key: 'leaders_count', label: 'Nombre de chefs' },
-  { key: 'responsible', label: 'Responsable' },
-  { key: 'category', label: 'Catégorie' },
-  { key: 'beneficiary', label: 'Bénéficiaire' },
-  { key: 'description_original', label: 'Description originale' },
-  { key: 'description_reformulated', label: 'Description reformulée' },
-  { key: 'evaluation_positive', label: 'Évaluation positive' },
-  { key: 'evaluation_negative', label: 'Évaluation négative' },
-  { key: 'recommendations', label: 'Recommandations' },
-  { key: 'unit_logo', label: 'Logo de l’unité' },
+  { key: 'location', label: 'المكان' },
+  { key: 'time', label: 'الوقت' },
+  { key: 'objective', label: 'الهدف' },
+  { key: 'participants_boys', label: 'عدد المشاركين الذكور' },
+  { key: 'participants_girls', label: 'عدد المشاركات الإناث' },
+  { key: 'leaders_count', label: 'عدد القائدين' },
+  { key: 'responsible', label: 'المسؤول' },
+  { key: 'category', label: 'الفئة' },
+  { key: 'beneficiary', label: 'المستفيد' },
+  { key: 'description_original', label: 'الوصف الأصلي' },
+  { key: 'description_reformulated', label: 'الوصف بعد إعادة الصياغة' },
+  { key: 'evaluation_positive', label: 'التقييم الإيجابي' },
+  { key: 'evaluation_negative', label: 'التقييم السلبي' },
+  { key: 'recommendations', label: 'التوصيات' },
+  { key: 'unit_logo', label: 'شعار الوحدة' },
 ];
 
 export default function ReportView() {
@@ -62,8 +62,8 @@ export default function ReportView() {
         const data = await fetchData<any>(`/reports/${encodeURIComponent(reportId)}`);
         setReport(data);
       } catch (fetchError) {
-        const message = fetchError instanceof Error ? fetchError.message : 'Erreur inconnue';
-        setError(`Erreur lors du chargement du rapport: ${message}`);
+        const message = fetchError instanceof Error ? fetchError.message : 'خطأ غير معروف';
+        setError(`حدث خطأ أثناء تحميل التقرير: ${message}`);
       } finally {
         setIsLoading(false);
       }
@@ -94,19 +94,19 @@ export default function ReportView() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => {}} userName="Chef Principal" />
+      <Header onMenuClick={() => {}} userName="القائد الرئيسي" />
       <main className="flex-1 container mx-auto px-4 py-8">
-        <button onClick={() => navigate('/reports')} className="mb-6 flex items-center gap-2 text-shm-red hover:text-shm-purple transition-colors font-semibold"><ArrowLeft size={20} />Retour aux rapports</button>
+        <button onClick={() => navigate('/reports')} className="mb-6 flex items-center gap-2 text-shm-red hover:text-shm-purple transition-colors font-semibold"><ArrowRight size={20} />العودة إلى التقارير</button>
         {error && <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg"><p className="text-red-700 text-sm font-medium">{error}</p></div>}
-        {isLoading && <div className="flex items-center justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red" /><p className="ml-2 text-gray-600">Chargement du rapport...</p></div>}
-        {!isLoading && !error && !report && <div className="bg-white rounded-lg shadow-md p-8 max-w-2xl mx-auto"><div className="flex gap-4 items-start"><AlertCircle className="text-red-600 flex-shrink-0 mt-1" size={24} /><div><h2 className="text-lg font-bold text-gray-900 mb-2">Rapport introuvable</h2><p className="text-gray-600">Aucune information n’est disponible pour cet identifiant.</p></div></div></div>}
+        {isLoading && <div className="flex items-center justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red" /><p className="ms-2 text-gray-600">جارٍ تحميل التقرير...</p></div>}
+        {!isLoading && !error && !report && <div className="bg-white rounded-lg shadow-md p-8 max-w-2xl mx-auto"><div className="flex gap-4 items-start"><AlertCircle className="text-red-600 flex-shrink-0 mt-1" size={24} /><div><h2 className="text-lg font-bold text-gray-900 mb-2">التقرير غير موجود</h2><p className="text-gray-600">لا توجد معلومات متاحة لهذا المعرّف.</p></div></div></div>}
         {report && <article className="bg-white rounded-lg shadow-md p-8">
           <div className="mb-6 flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-gray-200 pb-6">
-            <div><h1 className="text-3xl font-bold text-gray-900">{report.title || 'Rapport sans titre'}</h1><p className="text-sm text-gray-500 mt-2">Créé le {new Date(report.created_at).toLocaleString('fr-FR')}</p></div>
-            {report.pdf_url && <div className="flex gap-2"><a href={report.pdf_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 border border-shm-red text-shm-red rounded-lg hover:bg-red-50"><ExternalLink size={18} />Ouvrir le PDF</a><button onClick={handleDownload} disabled={isDownloading} className="flex items-center gap-2 bg-gradient-to-r from-shm-red to-shm-purple text-white font-semibold py-2 px-4 rounded-lg hover:shadow-lg transition-all disabled:opacity-50"><Download size={18} />{isDownloading ? 'Téléchargement...' : 'Télécharger'}</button></div>}
+            <div><h1 className="text-3xl font-bold text-gray-900">{report.title || 'تقرير بدون عنوان'}</h1><p className="text-sm text-gray-500 mt-2">تاريخ الإنشاء: {new Date(report.created_at).toLocaleString('ar')}</p></div>
+            {report.pdf_url && <div className="flex gap-2"><a href={report.pdf_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 border border-shm-red text-shm-red rounded-lg hover:bg-red-50"><ExternalLink size={18} />فتح ملف PDF</a><button onClick={handleDownload} disabled={isDownloading} className="flex items-center gap-2 bg-gradient-to-r from-shm-red to-shm-purple text-white font-semibold py-2 px-4 rounded-lg hover:shadow-lg transition-all disabled:opacity-50"><Download size={18} />{isDownloading ? 'جارٍ التحميل...' : 'تحميل'}</button></div>}
           </div>
           <dl className="grid grid-cols-1 md:grid-cols-2 gap-6">{fields.map((field) => <div key={field.key}><dt className="text-sm font-medium text-gray-500">{field.label}</dt><dd className="mt-1 text-gray-900 whitespace-pre-line break-words">{formatValue(report[field.key])}</dd></div>)}</dl>
-          {!report.pdf_url && <p className="mt-8 p-4 bg-gray-50 rounded-lg text-gray-500">Aucun lien PDF disponible pour ce rapport.</p>}
+          {!report.pdf_url && <p className="mt-8 p-4 bg-gray-50 rounded-lg text-gray-500">لا يوجد رابط PDF متاح لهذا التقرير.</p>}
         </article>}
       </main>
       <Footer />

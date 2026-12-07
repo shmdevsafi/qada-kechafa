@@ -5,12 +5,10 @@
  * general-purpose offline-everything service worker. It exists to
  * answer one question: "if the chef opens the app with no network,
  * does the app itself load at all?" Everything about WHICH DATA is
- * available offline (members, sessions, attendance queue) is handled
- * by client/lib/offline/* via IndexedDB — this file never touches
- * IndexedDB and never intercepts /api/* or Supabase requests. Data
- * freshness and sync correctness live entirely in JS, where the
- * conflict-resolution logic in syncQueue.ts can be tested and
- * reasoned about; the service worker's only job is serving the HTML/
+ * available offline (reports) is handled by client/lib/offline/* via
+ * IndexedDB — this file never touches IndexedDB and never intercepts
+ * /api/* or Supabase requests. Data freshness lives entirely in JS;
+ * the service worker's only job is serving the HTML/
  * JS/CSS shell from cache so that JS gets to run at all.
  *
  * Strategy per request type:
@@ -22,11 +20,9 @@
  *     produces new filenames.
  *   - Everything else (API calls, Supabase requests, cross-origin
  *     requests, images): network-only, untouched by this service
- *     worker. This is intentional — attendance sync and member data
- *     must go through the app's own offline-aware code paths
- *     (syncQueue.ts, membersCache.ts), not a generic SW cache that
- *     could silently serve stale JSON and defeat the conflict
- *     resolution the sync endpoint implements.
+ *     worker. This is intentional — data must go through the app's
+ *     own offline-aware code paths, not a generic SW cache that could
+ *     silently serve stale JSON.
  *
  * Versioning: bump CACHE_VERSION on any change to APP_SHELL_URLS or
  * to this file's caching logic, so the activate handler evicts the

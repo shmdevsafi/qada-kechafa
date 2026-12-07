@@ -17,39 +17,26 @@ import { getServerSupabase } from "./supabase";
  *      verifyTeamAccessToken, near the bottom of this file):
  *      NOT tied to any individual chef account. One passphrase,
  *      shared across the whole team, set up by an admin. Presenting
- *      it grants the same offline read/queue capabilities as (A) —
- *      cached member data, queueing attendance — but the resulting
- *      attendance records carry no individual chef identity
- *      (recorded_by_chef_id stays NULL, recorded_via_team_token is
- *      true instead). This exists for the exact scenario described
- *      when this was scoped: a field device that should just work
- *      with a passphrase, no per-chef login, no per-chef audit trail
- *      wanted on the offline actions it takes.
+ *      it grants offline read access to the reports cache, without a
+ *      per-chef identity.
  *
- *      A team access token is deliberately NOT usable for anything
- *      beyond offline member/session reads and attendance queuing —
- *      it can never authenticate a request to routes protected by
- *      requireAuth (server/middleware/requireAuth.ts), which remain
- *      exclusively for real chef sessions. See
- *      server/middleware/requireOfflineAccess.ts, which accepts
- *      EITHER a personal device token OR a team access token, versus
- *      requireAuth, which only ever accepts a personal session JWT.
+ *      A team access token can never authenticate a request to routes
+ *      protected by requireAuth (server/middleware/requireAuth.ts),
+ *      which remain exclusively for real chef sessions.
  *
  * --- (A) Personal device trust, detailed ---
  *
  * This is deliberately NOT the same token as the short-lived session
  * JWT (server/middleware/requireAuth.ts, 12h, used for normal online
  * API calls). Device trust exists for one narrower purpose: let the
- * client locally verify "am I still allowed to read cached member
- * data and queue attendance actions" WITHOUT a network call, for up
- * to 10 days.
+ * client locally verify "am I still allowed to read cached offline
+ * data" WITHOUT a network call, for up to 10 days.
  *
  * How it works:
  *  1. On a successful ONLINE login, the server calls issueDeviceToken.
  *     It generates a random token, stores only its sha256 hash in
- *     `trusted_devices` (never the raw token — same principle as the
- *     existing attendance_challenges PIN/token hashing), and returns
- *     the raw token + expiry to the client once.
+ *     `trusted_devices` (never the raw token), and returns the raw
+ *     token + expiry to the client once.
  *  2. The client stores the raw token in IndexedDB (not localStorage —
  *     see client/lib/offline/deviceTrust.ts for why) alongside the
  *     expiry. It also embeds the expiry inside a signed envelope
@@ -65,9 +52,7 @@ import { getServerSupabase } from "./supabase";
  *     normal session JWT for actual API calls. The device token's
  *     only server-side use is: (a) re-establishing a session JWT
  *     without re-entering CIN/password when connectivity returns
- *     (verifyDeviceToken), and (b) authorizing attendance sync
- *     batches sent by a device that came back online with a stale or
- *     expired session JWT (see server/routes/attendance.ts).
+ *     (verifyDeviceToken).
  *
  * Revocation: an admin (future work) or the chef themselves
  * (Account.tsx "Sign out this device") can call revokeDeviceToken,
@@ -175,8 +160,8 @@ export interface DeviceTokenVerifyResult {
 
 /**
  * Server-side verification of a device token presented by a client
- * that has regained connectivity (e.g. to sync a queued attendance
- * batch, or to silently mint a fresh session JWT). This DOES hit the
+ * that has regained connectivity (e.g. to silently mint a fresh
+ * session JWT). This DOES hit the
  * database, unlike the client-side envelope check, because the server
  * must also confirm the device hasn't been revoked since the token
  * was issued.
@@ -308,16 +293,11 @@ export async function listTrustedDevices(chefId: string) {
 // rejected the moment the passphrase rotates).
 //
 // This is intentionally a much lower assurance level than personal
-// device trust: anyone who knows the shared passphrase can access
-// cached member data and queue attendance from any device. That is
-// the explicit tradeoff requested — a field passphrase, not a login
-// — so the mitigations available are: (1) rotate the passphrase
-// periodically via issueOrRotateTeamPassphrase, (2) the resulting
-// token still can't touch anything outside the narrow offline
-// surface (see requireOfflineAccess middleware), and (3) every
-// attendance record written via a team token is flagged
-// recorded_via_team_token = true in attendance_sync_log for later
-// review, even though no individual is named.
+// device trust: anyone who knows the shared passphrase can read
+// cached offline data from any device. That is the explicit tradeoff
+// requested — a field passphrase, not a login — so the mitigation
+// available is rotating the passphrase periodically via
+// issueOrRotateTeamPassphrase.
 
 const TEAM_TOKEN_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000; // 30 days — longer-lived than personal device trust since there's no per-login renewal moment to piggyback on; rotate the passphrase itself to force earlier expiry across the whole team.
 

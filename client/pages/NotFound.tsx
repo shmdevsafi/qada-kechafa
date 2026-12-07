@@ -19,22 +19,22 @@ const NotFound = () => {
           <AlertCircle className="text-red-600 mx-auto" size={64} />
         </div>
         <h1 className="text-5xl font-bold text-gray-900 mb-3">404</h1>
-        <p className="text-xl text-gray-600 mb-2">Page non trouvée</p>
+        <p className="text-xl text-gray-600 mb-2">الصفحة غير موجودة</p>
         <p className="text-gray-500 mb-8 text-sm">
-          La page que vous recherchez n'existe pas ou a été supprimée.
+          الصفحة التي تبحث عنها غير موجودة أو تم حذفها.
         </p>
         <div className="space-y-3">
           <Link
             to="/dashboard"
             className="inline-block w-full bg-gradient-to-r from-shm-red to-shm-purple text-white font-semibold py-3 px-6 rounded-lg hover:shadow-lg transition-all duration-200"
           >
-            Retour au Dashboard
+            العودة إلى لوحة التحكم
           </Link>
           <Link
             to="/login"
             className="inline-block w-full bg-gray-200 hover:bg-gray-300 text-gray-900 font-semibold py-3 px-6 rounded-lg transition-colors"
           >
-            Aller à la connexion
+            الذهاب إلى تسجيل الدخول
           </Link>
         </div>
       </div>

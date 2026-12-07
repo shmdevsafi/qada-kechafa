@@ -8,17 +8,17 @@ const router = Router();
 router.post("/verify-field-key", sensitiveActionLimiter, (req, res) => {
   const key = process.env.FIELD_ACCESS_KEY ?? "";
   if (!key) {
-    return res.status(503).json({ ok: false, error: "Accès terrain non configuré." });
+    return res.status(503).json({ ok: false, error: "الوصول الميداني غير مُهيّأ." });
   }
 
   const submitted = typeof req.body?.key === "string" ? req.body.key.trim() : "";
   const deviceId = typeof req.body?.device_id === "string" ? req.body.device_id.trim() : "";
   if (!submitted || !deviceId || deviceId.length > 200) {
-    return res.status(400).json({ ok: false, error: "Requête invalide." });
+    return res.status(400).json({ ok: false, error: "طلب غير صالح." });
   }
 
   if (!matchesFieldAccessKey(submitted)) {
-    return res.status(403).json({ ok: false, error: "Clé incorrecte." });
+    return res.status(403).json({ ok: false, error: "المفتاح غير صحيح." });
   }
 
   const token = jwt.sign(

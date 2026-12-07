@@ -6,7 +6,6 @@ publish = "dist/spa"
 
 [functions]
 node_bundler = "esbuild"
-included_files = ["server/assets/fonts/**"]
 external_node_modules = ["bidi-js", "arabic-reshaper", "pdfkit"]
 
 # Chaque préfixe /api est servi par sa propre fonction : une fonction en
@@ -44,18 +43,6 @@ to = "/.netlify/functions/send-email"
 
 [[redirects]]
 force = true
-from = "/api/members/send-documents"
-status = 200
-to = "/.netlify/functions/send-email"
-
-[[redirects]]
-force = true
-from = "/api/ai/sequence-report"
-status = 200
-to = "/.netlify/functions/sequence-report"
-
-[[redirects]]
-force = true
 from = "/api/offline/*"
 status = 200
 to = "/.netlify/functions/field-access/:splat"
@@ -68,51 +55,9 @@ to = "/.netlify/functions/data/:splat"
 
 [[redirects]]
 force = true
-from = "/api/members/*"
-status = 200
-to = "/.netlify/functions/members/:splat"
-
-[[redirects]]
-force = true
-from = "/api/membership/*"
-status = 200
-to = "/.netlify/functions/members/:splat"
-
-[[redirects]]
-force = true
-from = "/api/pending-registrations/*"
-status = 200
-to = "/.netlify/functions/pending-registrations/:splat"
-
-[[redirects]]
-force = true
 from = "/api/documents/*"
 status = 200
 to = "/.netlify/functions/documents/:splat"
-
-[[redirects]]
-force = true
-from = "/api/sessions/*"
-status = 200
-to = "/.netlify/functions/sessions/:splat"
-
-[[redirects]]
-force = true
-from = "/api/attendance/*"
-status = 200
-to = "/.netlify/functions/attendance/:splat"
-
-[[redirects]]
-force = true
-from = "/api/badges/*"
-status = 200
-to = "/.netlify/functions/badges/:splat"
-
-[[redirects]]
-force = true
-from = "/api/ai/*"
-status = 200
-to = "/.netlify/functions/ai/:splat"
 
 [[redirects]]
 force = true

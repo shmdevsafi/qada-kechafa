@@ -24,8 +24,8 @@ export default function Index() {
         <div className="shm-gradient text-white text-6xl font-bold rounded-lg p-8 inline-flex mb-6 w-32 h-32 items-center justify-center animate-pulse">
           SHM
         </div>
-        <h1 className="text-4xl font-bold text-gray-900 mb-2">Portail des Chefs</h1>
-        <p className="text-gray-600">Redirection en cours...</p>
+        <h1 className="text-4xl font-bold text-gray-900 mb-2">بوابة القادة</h1>
+        <p className="text-gray-600">جارٍ إعادة التوجيه...</p>
       </div>
     </div>
   );

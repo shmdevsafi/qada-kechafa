@@ -2,8 +2,7 @@
  * Unifies the two independent offline trust mechanisms — personal
  * device trust (deviceTrust.ts, tied to a chef login) and the shared
  * team passphrase (teamAccess.ts, anonymous) — behind one surface, so
- * that pages (Members.tsx, Sessions.tsx, AttendanceChallenges.tsx)
- * and syncQueue.ts don't each need to know both mechanisms exist and
+ * that pages don't each need to know both mechanisms exist and
  * juggle them independently.
  *
  * Precedence when BOTH are present on one device (a chef who logged

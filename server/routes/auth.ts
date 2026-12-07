@@ -21,38 +21,38 @@ registerRouter.post("/", async (req, res) => {
   const fieldAccessKey = typeof req.body?.fieldAccessKey === "string" ? req.body.fieldAccessKey.trim() : "";
 
   if (!cin || !firstName || !lastName || !phone || !password || !email || !referenceCode || !fieldAccessKey) {
-    return res.status(400).json({ error: "Tous les champs sont requis, y compris le code PIN et la clé d'accès terrain", data: null });
+    return res.status(400).json({ error: "جميع الحقول مطلوبة، بما في ذلك رمز التحقق ومفتاح الوصول الميداني", data: null });
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: "Adresse e-mail invalide", data: null });
+    return res.status(400).json({ error: "البريد الإلكتروني غير صالح", data: null });
   }
 
   if (password.length < 8) {
-    return res.status(400).json({ error: "Le mot de passe doit contenir au moins 8 caractères", data: null });
+    return res.status(400).json({ error: "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل", data: null });
   }
 
   const signupCodeHash = process.env.SIGNUP_CODE_HASH ?? "";
   if (!signupCodeHash) {
-    return res.status(503).json({ error: "Inscription non configurée côté serveur", data: null });
+    return res.status(503).json({ error: "التسجيل غير مُهيّأ على الخادم", data: null });
   }
 
   if (!process.env.FIELD_ACCESS_KEY) {
-    return res.status(503).json({ error: "Accès terrain non configuré.", data: null });
+    return res.status(503).json({ error: "الوصول الميداني غير مُهيّأ.", data: null });
   }
 
   if (!/^\d+$/.test(referenceCode)) {
-    return res.status(400).json({ error: "Le code PIN ne doit contenir que des chiffres", data: null });
+    return res.status(400).json({ error: "يجب أن يحتوي رمز التحقق على أرقام فقط", data: null });
   }
 
   if (!matchesFieldAccessKey(fieldAccessKey)) {
-    return res.status(403).json({ error: "Mot de passe d'accès terrain incorrect", data: null });
+    return res.status(403).json({ error: "كلمة مرور الوصول الميداني غير صحيحة", data: null });
   }
 
   try {
     const codeMatches = await bcrypt.compare(referenceCode, signupCodeHash);
     if (!codeMatches) {
-      return res.status(403).json({ error: "Code PIN incorrect", data: null });
+      return res.status(403).json({ error: "رمز التحقق غير صحيح", data: null });
     }
 
     const supabase = getServerSupabase();
@@ -64,7 +64,7 @@ registerRouter.post("/", async (req, res) => {
       .maybeSingle();
 
     if (existing) {
-      return res.status(409).json({ error: "Ce numéro CIN est déjà enregistré", data: null });
+      return res.status(409).json({ error: "رقم البطاقة الوطنية هذا مسجّل مسبقاً", data: null });
     }
 
     const { data: existingEmail } = await supabase
@@ -74,7 +74,7 @@ registerRouter.post("/", async (req, res) => {
       .maybeSingle();
 
     if (existingEmail) {
-      return res.status(409).json({ error: "Cette adresse e-mail est déjà utilisée", data: null });
+      return res.status(409).json({ error: "هذا البريد الإلكتروني مستخدم بالفعل", data: null });
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
@@ -95,14 +95,14 @@ registerRouter.post("/", async (req, res) => {
       .single();
 
     if (error || !newChef) {
-      return res.status(400).json({ error: error?.message || "Erreur lors de l'inscription", data: null });
+      return res.status(400).json({ error: error?.message || "خطأ أثناء التسجيل", data: null });
     }
 
     const { password_hash: _passwordHash, ...safeChef } = newChef;
     res.json({ error: null, data: safeChef });
   } catch (error) {
     console.error("Registration error:", error);
-    res.status(500).json({ error: "Erreur lors de l'inscription", data: null });
+    res.status(500).json({ error: "خطأ أثناء التسجيل", data: null });
   }
 });
 
@@ -135,7 +135,7 @@ loginRouter.post("/", async (req, res) => {
       .maybeSingle();
 
     if (error || !chef) {
-      return res.status(401).json({ error: "CIN ou mot de passe incorrect", data: null });
+      return res.status(401).json({ error: "رقم البطاقة الوطنية أو كلمة المرور غير صحيحة", data: null });
     }
 
     // Transparent migration: existing accounts still have an old sha256
@@ -155,7 +155,7 @@ loginRouter.post("/", async (req, res) => {
     }
 
     if (!passwordMatches) {
-      return res.status(401).json({ error: "CIN ou mot de passe incorrect", data: null });
+      return res.status(401).json({ error: "رقم البطاقة الوطنية أو كلمة المرور غير صحيحة", data: null });
     }
 
     // Only accounts created after point 5's migration have an email on
@@ -164,7 +164,7 @@ loginRouter.post("/", async (req, res) => {
     // but hasn't confirmed its PIN yet gets refused.
     if (chef.email && !chef.email_verified_at) {
       return res.status(403).json({
-        error: "Adresse e-mail non confirmée. Vérifiez votre boîte de réception pour le code envoyé à l'inscription.",
+        error: "البريد الإلكتروني غير مؤكد. تحقّق من صندوق الوارد للحصول على الرمز المرسل عند التسجيل.",
         error_code: "EMAIL_NOT_VERIFIED",
         email: chef.email,
         data: null,
@@ -182,7 +182,7 @@ loginRouter.post("/", async (req, res) => {
       chef.first_name.trim().toLowerCase() !== firstName.toLowerCase() ||
       chef.last_name.trim().toLowerCase() !== lastName.toLowerCase()
     ) {
-      return res.status(401).json({ error: "Le nom ou le prénom ne correspond pas au CIN", data: null });
+      return res.status(401).json({ error: "الاسم أو اللقب لا يطابق رقم البطاقة الوطنية", data: null });
     }
 
     const { password_hash: _passwordHash, ...safeChef } = chef;
@@ -227,7 +227,7 @@ loginRouter.post("/", async (req, res) => {
     return res.json({ error: null, data: safeChef, token, device });
   } catch (error) {
     console.error("Chef login error:", error);
-    return res.status(500).json({ error: "Erreur lors de la connexion", data: null });
+    return res.status(500).json({ error: "خطأ أثناء تسجيل الدخول", data: null });
   }
 });
 

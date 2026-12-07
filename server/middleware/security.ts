@@ -72,7 +72,7 @@ export function createRateLimiter(options: LimiterOptions): RequestHandler {
     if (!result.allowed) {
       res.setHeader("Retry-After", String(result.retryAfterSeconds));
       return res.status(429).json({
-        error: "Trop de tentatives. Réessayez dans quelques minutes.",
+        error: "محاولات كثيرة جداً. أعد المحاولة بعد بضع دقائق.",
         data: null,
       });
     }

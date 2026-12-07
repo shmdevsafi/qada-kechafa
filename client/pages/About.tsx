@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
@@ -11,9 +11,9 @@ export default function About() {
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">À propos</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">حول</h1>
           <p className="text-xl text-gray-600">
-            Découvrez la mission et la vision du portail numérique SHM
+            اكتشف مهمة ورؤية البوابة الرقمية SHM
           </p>
         </div>
 
@@ -25,14 +25,13 @@ export default function About() {
               <div className="bg-gradient-to-br from-shm-red to-shm-purple p-3 rounded-lg">
                 <span className="text-white text-xl">🎯</span>
               </div>
-              Notre Mission
+              مهمتنا
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              Le Portail Numérique des Scouts Hassania Marocains (SHM) est une plateforme moderne
-              conçue pour digitaliser et optimiser la gestion des activités scoutes. Notre mission
-              est de simplifier l'administration des troupes, faciliter la coordination entre les
-              chefs et améliorer la qualité des activités pédagogiques à travers une solution
-              numérique intégrée et accessible.
+              البوابة الرقمية للكشافة الحسنية المغربية (SHM) منصة حديثة
+              مصممة لرقمنة وتحسين إدارة الأنشطة الكشفية. مهمتنا
+              تبسيط إدارة الفرق وتسهيل التنسيق بين القادة وتحسين جودة الأنشطة التربوية من خلال حل رقمي متكامل
+              وسهل الوصول.
             </p>
           </section>
 
@@ -42,13 +41,12 @@ export default function About() {
               <div className="bg-gradient-to-br from-shm-red to-shm-purple p-3 rounded-lg">
                 <span className="text-white text-xl">🌟</span>
               </div>
-              Notre Vision
+              رؤيتنا
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              Transformer la gestion administrative scoute en créant un écosystème numérique
-              moderne qui permet à chaque chef de se concentrer sur l'essentiel : l'éducation et
-              l'engagement des jeunes. Nous aspirons à être le pilier de la digitalisation des
-              Scouts Hassania Marocains et à servir de modèle dans le mouvement scout régional.
+              نسعى إلى تحويل الإدارة الكشفية عبر إنشاء منظومة رقمية حديثة
+              تمكّن كل قائد من التركيز على الأساسيات: التربية وإشراك الشباب. نطمح لأن نكون ركيزة رقمنة
+              الكشافة الحسنية المغربية وأن نكون نموذجاً يُحتذى به في الحركة الكشفية الإقليمية.
             </p>
           </section>
 
@@ -58,16 +56,16 @@ export default function About() {
               <div className="bg-gradient-to-br from-shm-red to-shm-purple p-3 rounded-lg">
                 <span className="text-white text-xl">✨</span>
               </div>
-              Fonctionnalités Principales
+              الميزات الرئيسية
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
-                { title: 'Gestion des Membres', desc: 'Suivi complet des informations des scouts et chefs' },
-                { title: 'Programmation de Séances', desc: 'Planification et organisation des activités scoutes' },
-                { title: 'Rapports de Séances', desc: 'Documentation et archivage des activités réalisées' },
-                { title: 'Boîte à Idées', desc: 'Collecte et gestion des propositions d\'amélioration' },
-                { title: 'Dashboard en Temps Réel', desc: 'Vue d\'ensemble des activités et statistiques' },
-                { title: 'Système de Supervision', desc: 'Outils de pilotage pour les responsables' },
+                { title: 'إدارة الأعضاء', desc: 'متابعة شاملة لمعلومات الكشافة والقادة' },
+                { title: 'برمجة الجلسات', desc: 'تخطيط وتنظيم الأنشطة الكشفية' },
+                { title: 'تقارير الجلسات', desc: 'توثيق وأرشفة الأنشطة المنجزة' },
+                { title: 'صندوق الأفكار', desc: 'جمع وإدارة مقترحات التحسين' },
+                { title: 'لوحة تحكم فورية', desc: 'نظرة شاملة على الأنشطة والإحصائيات' },
+                { title: 'نظام الإشراف', desc: 'أدوات توجيه للمسؤولين' },
               ].map((feature, idx) => (
                 <div
                   key={idx}
@@ -90,10 +88,10 @@ export default function About() {
               <div className="bg-gradient-to-br from-shm-red to-shm-purple p-3 rounded-lg">
                 <span className="text-white text-xl">⚙️</span>
               </div>
-              Technologie
+              التقنيات
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              Le portail est construit avec des technologies modernes et fiables :
+              بُنيت البوابة بتقنيات حديثة وموثوقة:
             </p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {['React', 'TypeScript', 'Supabase', 'TailwindCSS', 'Vite', 'Node.js'].map((tech) => (
@@ -109,16 +107,16 @@ export default function About() {
 
           {/* Contact Section */}
           <section className="bg-gradient-to-r from-shm-red to-shm-purple text-white rounded-lg shadow-md p-8">
-            <h2 className="text-2xl font-bold mb-4">Questions ou Suggestions?</h2>
+            <h2 className="text-2xl font-bold mb-4">أسئلة أو اقتراحات؟</h2>
             <p className="mb-6">
-              N'hésitez pas à nous contacter. Notre équipe est disponible pour vous aider.
+              لا تترددوا في الاتصال بنا. فريقنا جاهز لمساعدتكم.
             </p>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 bg-white text-shm-red font-semibold py-2 px-6 rounded-lg hover:shadow-lg transition-all"
             >
-              Nous Contacter
-              <ArrowRight size={18} />
+              اتصل بنا
+              <ArrowLeft size={18} />
             </Link>
           </section>
         </div>

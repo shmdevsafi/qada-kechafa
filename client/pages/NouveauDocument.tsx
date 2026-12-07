@@ -6,9 +6,7 @@ import Footer from "../components/Footer";
 import { downloadPdf } from "@/lib/pdfFile";
 import { buildDocumentBlocks, renderPdf, type TemplateId } from "@/lib/documentRenderer";
 import { createDocument } from "@/lib/documentsApi";
-import { resolveDocumentHeader } from "@/lib/documentCategories";
-import { DocumentCategoryProvider, useDocumentCategory } from "@/contexts/DocumentCategoryContext";
-import DocumentCategoryPicker from "@/components/DocumentCategoryPicker";
+import { getDocumentCategory, resolveDocumentHeader } from "@/lib/documentCategories";
 
 /**
  * Nouveau document — intégration du générateur PDF de SHM Rapport dans
@@ -29,7 +27,7 @@ const MEMBER_ROLES = ["مراقب الزي", "أمين المال", "مسؤول 
 
 function DocumentGeneratorContent() {
   const navigate = useNavigate();
-  const { category, selectCategory, clearCategory } = useDocumentCategory();
+  const category = getDocumentCategory("mutaqaddim-raidat");
   const [template, setTemplate] = useState<TemplateId | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [rows, setRows] = useState<string[][]>([["", ""]]);
@@ -111,9 +109,6 @@ function DocumentGeneratorContent() {
             <div className="mt-4 flex items-center gap-3">
               <span className="h-3 w-3 rounded-full" style={{ backgroundColor: category.couleur }} />
               <span className="text-sm font-bold text-gray-700">الفئة: {category.nom_ar}</span>
-              <button type="button" onClick={clearCategory} className="text-sm font-bold text-shm-red hover:underline">
-                تغيير
-              </button>
             </div>
           )}
         </div>
@@ -130,12 +125,10 @@ function DocumentGeneratorContent() {
         )}
       </div>
 
-      {!category ? (
-        <DocumentCategoryPicker onSelect={selectCategory} />
-      ) : !template ? (
+      {!template ? (
         <div className="grid gap-5 sm:grid-cols-2">
           {templates.map((item) => (
-            <button key={item.id} onClick={() => chooseTemplate(item.id)} className="shm-card group text-right hover:-translate-y-1">
+            <button key={item.id} onClick={() => chooseTemplate(item.id)} className="shm-card group text-start hover:-translate-y-1">
               <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl shm-gradient text-2xl text-white">{item.icon}</span>
               <span className="block text-xl font-black text-gray-800">{item.label}</span>
               <span className="mt-2 block text-sm font-medium text-gray-500">{item.description}</span>
@@ -351,15 +344,13 @@ export default function NouveauDocument() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
 
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
         <main className="flex-1 container mx-auto px-4 py-8">
-          <DocumentCategoryProvider>
-            <DocumentGeneratorContent />
-          </DocumentCategoryProvider>
+          <DocumentGeneratorContent />
         </main>
       </div>
 

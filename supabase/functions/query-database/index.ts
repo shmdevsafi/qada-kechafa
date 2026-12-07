@@ -39,8 +39,7 @@
 //   3. member_profiles is deliberately NOT in ALLOWED_TABLES — that
 //      table holds minors' personal data (see docs/OFFLINE_SUPABASE_MIGRATIONS.sql's
 //      surrounding app context) and already has purpose-built,
-//      reviewed access paths (client/lib/offline/membersCache.ts,
-//      the member portal). A generic query endpoint is the wrong
+//      reviewed access paths (the member portal). A generic query endpoint is the wrong
 //      place to expose it, regardless of who's asking.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
