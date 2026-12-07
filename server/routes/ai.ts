@@ -110,16 +110,16 @@ export function isIsoDate(value: unknown): value is string {
 router.post("/chat", async (req: Request, res: Response) => {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(503).json({ error: "Service IA non configuré (GEMINI_API_KEY manquant)." });
+    return res.status(503).json({ error: "خدمة الذكاء الاصطناعي غير مُهيّأة (مفتاح GEMINI_API_KEY مفقود)." });
   }
 
   const body = req.body as ChatBody;
   const messages = body?.messages;
   if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: "messages requis." });
+    return res.status(400).json({ error: "الرسائل مطلوبة." });
   }
   if (messages.length > 40) {
-    return res.status(400).json({ error: "Conversation trop longue. Démarrez un nouvel échange." });
+    return res.status(400).json({ error: "المحادثة طويلة جداً. ابدأ محادثة جديدة." });
   }
   if (
     messages.some(
@@ -130,12 +130,12 @@ router.post("/chat", async (req: Request, res: Response) => {
         m.content.length > MAX_MESSAGE_LENGTH,
     )
   ) {
-    return res.status(400).json({ error: "Format de message invalide ou message trop long." });
+    return res.status(400).json({ error: "صيغة الرسالة غير صالحة أو الرسالة طويلة جداً." });
   }
 
   const lastMsg = messages[messages.length - 1];
   if (lastMsg.role !== "user") {
-    return res.status(400).json({ error: "Le dernier message doit être une question utilisateur." });
+    return res.status(400).json({ error: "يجب أن تكون آخر رسالة سؤالاً من المستخدم." });
   }
 
   // Lire le prénom depuis la DB (correction sécurité — pas depuis body).
@@ -205,7 +205,7 @@ router.post("/chat", async (req: Request, res: Response) => {
     console.error("[ai/chat]", msg);
     return res
       .status(502)
-      .json({ error: "L'assistant est temporairement indisponible. Réessayez." });
+      .json({ error: "المساعد غير متاح مؤقتاً. أعد المحاولة." });
   }
 });
 

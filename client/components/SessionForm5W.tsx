@@ -37,14 +37,14 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
 
     const validFiles = files.filter((file) => {
       if (!allowedFormats.includes(file.type)) {
-        setError(`Format ${file.type} non autorisé. Seuls PNG, JPG et JPEG sont acceptés.`);
+        setError(`صيغة ${file.type} غير مسموحة. يُقبل فقط PNG وJPG وJPEG.`);
         return false;
       }
       return true;
     });
 
     if (images.length + validFiles.length > 3) {
-      setError('Maximum 3 images autorisées');
+      setError('الحد الأقصى 3 صور مسموحة');
       return;
     }
 
@@ -74,7 +74,7 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
     try {
       // Validation
       if (!formData.title || !formData.location || !formData.date) {
-        setError('Les champs Quoi?, Où? et Quand? sont obligatoires');
+        setError('حقول ماذا؟ وأين؟ ومتى؟ إلزامية');
         setIsLoading(false);
         return;
       }
@@ -86,7 +86,7 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
           const dataBase64 = await new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
-            reader.onerror = () => reject(new Error("Lecture de l'image impossible"));
+            reader.onerror = () => reject(new Error('تعذّر قراءة الصورة'));
             reader.readAsDataURL(image);
           });
 
@@ -115,8 +115,8 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
       });
 
       toast({
-        title: "Séance programmée",
-        description: `La séance "${formData.title}" a été programmée avec succès.`,
+        title: "تمت برمجة الجلسة",
+        description: `تمت برمجة الجلسة "${formData.title}" بنجاح.`,
       });
 
       setSuccess(true);
@@ -136,7 +136,7 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
       }
     } catch (err) {
       console.error('[ERROR] Failed to save session:', err);
-      setError('Erreur lors de l\'enregistrement de la séance');
+      setError('حدث خطأ أثناء حفظ الجلسة');
     } finally {
       setIsLoading(false);
     }
@@ -146,8 +146,8 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
     <div className="bg-white rounded-lg shadow-md p-8 max-w-3xl">
       {/* Header */}
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Ajouter une Séance</h2>
-        <p className="text-gray-600">Remplissez le formulaire selon la méthode 5W du Scoutisme</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">إضافة جلسة</h2>
+        <p className="text-gray-600">املأ النموذج وفق منهجية 5W في الكشافة</p>
       </div>
 
       {/* Error Message */}
@@ -161,8 +161,8 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
       {/* Success Message */}
       {success && (
         <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-          <p className="text-green-700 text-sm font-semibold">Séance enregistrée avec succès!</p>
-          <p className="text-green-600 text-sm">Redirection en cours...</p>
+          <p className="text-green-700 text-sm font-semibold">تم حفظ الجلسة بنجاح!</p>
+          <p className="text-green-600 text-sm">جارٍ إعادة التوجيه...</p>
         </div>
       )}
 
@@ -170,7 +170,7 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
         {/* Images Upload */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Images / Logos (max 3)
+            الصور / الشعارات (بحد أقصى 3)
           </label>
           <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
             <input
@@ -185,7 +185,7 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
             <label htmlFor="image-upload" className="cursor-pointer">
               <Upload className="mx-auto mb-2 text-gray-400" size={24} />
               <p className="text-sm text-gray-600">
-                PNG, JPG, JPEG ({images.length}/3)
+                PNG وJPG وJPEG ({images.length}/3)
               </p>
             </label>
           </div>
@@ -197,13 +197,13 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
                 <div key={idx} className="relative">
                   <img
                     src={src}
-                    alt={`Preview ${idx}`}
+                    alt={`معاينة ${idx}`}
                     className="w-full h-24 object-cover rounded-lg"
                   />
                   <button
                     type="button"
                     onClick={() => removeImage(idx)}
-                    className="absolute -top-2 -right-2 bg-red-600 text-white rounded-full p-1 hover:bg-red-700"
+                    className="absolute -top-2 -end-2 bg-red-600 text-white rounded-full p-1 hover:bg-red-700"
                   >
                     <X size={16} />
                   </button>
@@ -218,14 +218,14 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
           {/* Quoi? */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Quoi? (ماذا؟) *
+              ماذا؟ *
             </label>
             <input
               type="text"
               name="title"
               value={formData.title}
               onChange={handleInputChange}
-              placeholder="Titre de la séance pédagogique"
+              placeholder="عنوان الجلسة التربوية"
               required
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
             />
@@ -234,14 +234,14 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
           {/* Où? */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Où? (أين؟) *
+              أين؟ *
             </label>
             <input
               type="text"
               name="location"
               value={formData.location}
               onChange={handleInputChange}
-              placeholder="Lieu de la séance"
+              placeholder="مكان الجلسة"
               required
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
             />
@@ -250,7 +250,7 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
           {/* Quand? */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Quand? (متى؟) *
+              متى؟ *
             </label>
             <input
               type="date"
@@ -265,14 +265,14 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
           {/* Qui? */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Qui? (من؟)
+              من؟
             </label>
             <input
               type="text"
               name="category"
               value={formData.category}
               onChange={handleInputChange}
-              placeholder="Catégorie ou groupe concerné"
+              placeholder="الفئة أو المجموعة المعنية"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
             />
           </div>
@@ -281,13 +281,13 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
         {/* Pourquoi? */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Pourquoi? (لماذا؟)
+            لماذا؟
           </label>
           <textarea
             name="objective"
             value={formData.objective}
             onChange={handleInputChange}
-            placeholder="Objectif pédagogique de la séance"
+            placeholder="الهدف التربوي من الجلسة"
             rows={3}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
           />
@@ -296,13 +296,13 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
         {/* Comment? */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Comment? (كيف؟)
+            كيف؟
           </label>
           <textarea
             name="method"
             value={formData.method}
             onChange={handleInputChange}
-            placeholder="Description de la méthode, du déroulement et des étapes de la séance"
+            placeholder="وصف المنهجية وسير الجلسة ومراحلها"
             rows={4}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
           />
@@ -316,7 +316,7 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
               onClick={onCancel}
               className="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 font-semibold hover:bg-gray-50 transition-colors"
             >
-              Annuler
+              إلغاء
             </button>
           )}
           <button
@@ -324,11 +324,10 @@ export default function SessionForm5W({ onSuccess, onCancel }: SessionForm5WProp
             disabled={isLoading}
             className="px-6 py-2 bg-gradient-to-r from-shm-red to-shm-purple text-white font-semibold rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isLoading ? 'Enregistrement...' : 'Enregistrer la séance'}
+            {isLoading ? 'جارٍ الحفظ...' : 'حفظ الجلسة'}
           </button>
         </div>
       </form>
     </div>
   );
 }
-

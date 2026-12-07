@@ -18,7 +18,7 @@ export async function apiRequest<T>(input: RequestInfo | URL, init: RequestInit 
   const body = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(body?.error || 'Une erreur est survenue');
+    throw new Error(body?.error || 'حدث خطأ ما');
   }
 
   return body as T;

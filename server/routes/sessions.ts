@@ -18,7 +18,7 @@ const createSessionSchema = z.object({
 router.post("/", requireAuth, async (req, res) => {
   const parsed = createSessionSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Les champs Quoi?, Où? et Quand? sont obligatoires" });
+    return res.status(400).json({ error: "حقول ماذا؟ وأين؟ ومتى؟ إلزامية" });
   }
 
   try {
@@ -34,13 +34,13 @@ router.post("/", requireAuth, async (req, res) => {
 
     if (error || !data) {
       console.error("Session creation error:", error);
-      return res.status(500).json({ error: "Erreur lors de l'enregistrement de la séance" });
+      return res.status(500).json({ error: "خطأ أثناء حفظ الجلسة" });
     }
 
     return res.status(201).json({ data });
   } catch (error) {
     console.error("Session creation error:", error);
-    return res.status(500).json({ error: "Erreur lors de l'enregistrement de la séance" });
+    return res.status(500).json({ error: "خطأ أثناء حفظ الجلسة" });
   }
 });
 

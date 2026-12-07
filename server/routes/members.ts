@@ -50,16 +50,16 @@ const updateSchema = z
 router.patch("/:id", requireAuth, async (req, res) => {
   const memberId = req.params.id;
   if (!memberId || !z.string().uuid().safeParse(memberId).success) {
-    return res.status(400).json({ error: "Identifiant de membre invalide" });
+    return res.status(400).json({ error: "معرّف العضو غير صالح" });
   }
 
   const parsed = updateSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Champs invalides", details: parsed.error.flatten() });
+    return res.status(400).json({ error: "حقول غير صالحة", details: parsed.error.flatten() });
   }
 
   if (Object.keys(parsed.data).length === 0) {
-    return res.status(400).json({ error: "Aucune modification à enregistrer" });
+    return res.status(400).json({ error: "لا توجد تعديلات للحفظ" });
   }
 
   try {
@@ -73,17 +73,17 @@ router.patch("/:id", requireAuth, async (req, res) => {
 
     if (error) {
       console.error("Member update error:", error);
-      return res.status(500).json({ error: "Impossible d'enregistrer la modification" });
+      return res.status(500).json({ error: "تعذّر حفظ التعديل" });
     }
 
     if (!data) {
-      return res.status(404).json({ error: "Membre introuvable" });
+      return res.status(404).json({ error: "العضو غير موجود" });
     }
 
     res.json({ success: true, member: data });
   } catch (error) {
     console.error("Member update error:", error);
-    res.status(500).json({ error: "Impossible d'enregistrer la modification" });
+    res.status(500).json({ error: "تعذّر حفظ التعديل" });
   }
 });
 
@@ -106,7 +106,7 @@ router.patch("/:id", requireAuth, async (req, res) => {
 router.delete("/:id", requireAuth, async (req, res) => {
   const memberId = req.params.id;
   if (!memberId || !z.string().uuid().safeParse(memberId).success) {
-    return res.status(400).json({ error: "Identifiant de membre invalide" });
+    return res.status(400).json({ error: "معرّف العضو غير صالح" });
   }
 
   try {
@@ -119,13 +119,13 @@ router.delete("/:id", requireAuth, async (req, res) => {
 
     if (profileError) {
       console.error("Member delete error (users):", profileError);
-      return res.status(500).json({ error: "Impossible de supprimer ce membre" });
+      return res.status(500).json({ error: "تعذّر حذف هذا العضو" });
     }
 
     res.json({ success: true });
   } catch (error) {
     console.error("Member delete error:", error);
-    res.status(500).json({ error: "Impossible de supprimer ce membre" });
+    res.status(500).json({ error: "تعذّر حذف هذا العضو" });
   }
 });
 

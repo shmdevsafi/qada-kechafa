@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, WifiOff, Pencil, Trash2, X, Save, Loader2 } from 'lucide-react';
+import { ArrowRight, WifiOff, Pencil, Trash2, X, Save, Loader2 } from 'lucide-react';
 import { fetchData } from '../lib/api';
 import { getCachedMemberById } from '../lib/offline';
 import { apiRequest } from '../lib/api';
@@ -41,27 +41,27 @@ interface Member {
 }
 
 const fields: { key: keyof Member; label: string }[] = [
-  { key: 'id', label: 'ID' }, { key: 'generated_id', label: 'Identifiant généré' }, { key: 'birth_date', label: 'Date de naissance' }, { key: 'age', label: 'Âge' }, { key: 'gender', label: 'Genre' }, { key: 'patrol_name', label: 'Patrouille' }, { key: 'role_name', label: 'Rôle' }, { key: 'is_high_patrol', label: 'Haute patrouille' }, { key: 'user_phone', label: 'Téléphone membre' }, { key: 'guardian_first_name', label: 'Prénom responsable' }, { key: 'guardian_last_name', label: 'Nom responsable' }, { key: 'guardian_relationship', label: 'Lien responsable' }, { key: 'guardian_cin', label: 'CIN responsable' }, { key: 'father_phone', label: 'Téléphone père' }, { key: 'mother_phone', label: 'Téléphone mère' }, { key: 'home_phone', label: 'Téléphone domicile' }, { key: 'additional_info', label: 'Informations complémentaires' }, { key: 'payment_completed', label: 'Cotisation payée' }, { key: 'documents_completed', label: 'Papiers fournis' }, { key: 'pdf_url', label: 'PDF' }, { key: 'qr_code_url', label: 'QR Code' }, { key: 'documents_generated_at', label: 'Documents générés le' }, { key: 'created_at', label: 'Créé le' }, { key: 'updated_at', label: 'Mis à jour le' },
+  { key: 'id', label: 'المعرّف' }, { key: 'generated_id', label: 'المعرّف المُنشأ' }, { key: 'birth_date', label: 'تاريخ الميلاد' }, { key: 'age', label: 'العمر' }, { key: 'gender', label: 'الجنس' }, { key: 'patrol_name', label: 'الفرقة' }, { key: 'role_name', label: 'الدور' }, { key: 'is_high_patrol', label: 'الفرقة العليا' }, { key: 'user_phone', label: 'هاتف العضو' }, { key: 'guardian_first_name', label: 'الاسم الأول للمسؤول' }, { key: 'guardian_last_name', label: 'اسم عائلة المسؤول' }, { key: 'guardian_relationship', label: 'صلة المسؤول بالعضو' }, { key: 'guardian_cin', label: 'رقم البطاقة الوطنية للمسؤول' }, { key: 'father_phone', label: 'هاتف الأب' }, { key: 'mother_phone', label: 'هاتف الأم' }, { key: 'home_phone', label: 'هاتف المنزل' }, { key: 'additional_info', label: 'معلومات إضافية' }, { key: 'payment_completed', label: 'الاشتراك مدفوع' }, { key: 'documents_completed', label: 'الوثائق مقدمة' }, { key: 'pdf_url', label: 'PDF' }, { key: 'qr_code_url', label: 'QR Code' }, { key: 'documents_generated_at', label: 'تاريخ إنشاء الوثائق' }, { key: 'created_at', label: 'تاريخ الإنشاء' }, { key: 'updated_at', label: 'تاريخ التحديث' },
 ];
 
 // Keep in sync with the `updateSchema` allow-list in
 // server/routes/members.ts -- these are the only fields the "Modifier"
 // form exposes because they're the only ones the server accepts.
 const EDITABLE_FIELDS: { key: keyof Member; label: string; type: 'text' | 'date' | 'textarea' | 'checkbox' }[] = [
-  { key: 'first_name', label: 'Prénom', type: 'text' },
-  { key: 'last_name', label: 'Nom', type: 'text' },
-  { key: 'birth_date', label: 'Date de naissance', type: 'date' },
-  { key: 'gender', label: 'Genre', type: 'text' },
-  { key: 'is_high_patrol', label: 'Haute patrouille', type: 'checkbox' },
-  { key: 'user_phone', label: 'Téléphone membre', type: 'text' },
-  { key: 'guardian_first_name', label: 'Prénom responsable', type: 'text' },
-  { key: 'guardian_last_name', label: 'Nom responsable', type: 'text' },
-  { key: 'guardian_relationship', label: 'Lien responsable', type: 'text' },
-  { key: 'guardian_cin', label: 'CIN responsable', type: 'text' },
-  { key: 'father_phone', label: 'Téléphone père', type: 'text' },
-  { key: 'mother_phone', label: 'Téléphone mère', type: 'text' },
-  { key: 'home_phone', label: 'Téléphone domicile', type: 'text' },
-  { key: 'additional_info', label: 'Informations complémentaires', type: 'textarea' },
+  { key: 'first_name', label: 'الاسم الأول', type: 'text' },
+  { key: 'last_name', label: 'اسم العائلة', type: 'text' },
+  { key: 'birth_date', label: 'تاريخ الميلاد', type: 'date' },
+  { key: 'gender', label: 'الجنس', type: 'text' },
+  { key: 'is_high_patrol', label: 'الفرقة العليا', type: 'checkbox' },
+  { key: 'user_phone', label: 'هاتف العضو', type: 'text' },
+  { key: 'guardian_first_name', label: 'الاسم الأول للمسؤول', type: 'text' },
+  { key: 'guardian_last_name', label: 'اسم عائلة المسؤول', type: 'text' },
+  { key: 'guardian_relationship', label: 'صلة المسؤول بالعضو', type: 'text' },
+  { key: 'guardian_cin', label: 'رقم البطاقة الوطنية للمسؤول', type: 'text' },
+  { key: 'father_phone', label: 'هاتف الأب', type: 'text' },
+  { key: 'mother_phone', label: 'هاتف الأم', type: 'text' },
+  { key: 'home_phone', label: 'هاتف المنزل', type: 'text' },
+  { key: 'additional_info', label: 'معلومات إضافية', type: 'textarea' },
 ];
 
 export default function MemberDetail() {
@@ -104,11 +104,11 @@ export default function MemberDetail() {
         setMember(cached);
         setIsFromCache(true);
       } else {
-        setError('Membre introuvable en cache hors-ligne. Connectez-vous une fois en ligne pour synchroniser ses informations.');
+        setError('العضو غير موجود في الذاكرة المحلية. يرجى الاتصال بالإنترنت مرة واحدة لمزامنة بياناته.');
       }
     } catch (cacheError) {
-      const message = cacheError instanceof Error ? cacheError.message : 'Erreur inconnue';
-      setError(`Erreur lors du chargement du membre: ${message}`);
+      const message = cacheError instanceof Error ? cacheError.message : 'خطأ غير معروف';
+      setError(`حدث خطأ أثناء تحميل بيانات العضو: ${message}`);
     } finally {
       setIsLoading(false);
     }
@@ -121,8 +121,8 @@ export default function MemberDetail() {
 
   const renderValue = (key: keyof Member, value: Member[keyof Member]) => {
     if (value === null || value === undefined || value === '') return '—';
-    if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
-    if ((key === 'pdf_url' || key === 'qr_code_url') && typeof value === 'string') return <a href={value} target="_blank" rel="noreferrer" className="text-shm-red hover:text-red-700 underline">Ouvrir le fichier</a>;
+    if (typeof value === 'boolean') return value ? 'نعم' : 'لا';
+    if ((key === 'pdf_url' || key === 'qr_code_url') && typeof value === 'string') return <a href={value} target="_blank" rel="noreferrer" className="text-shm-red hover:text-red-700 underline">فتح الملف</a>;
     return String(value);
   };
 
@@ -133,7 +133,7 @@ export default function MemberDetail() {
       await apiRequest(`${API_BASE_URL}/api/members/${member.id}`, { method: 'DELETE' });
       navigate('/members');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Impossible de supprimer ce membre');
+      setError(err instanceof Error ? err.message : 'تعذر حذف هذا العضو');
       setIsDeleting(false);
     }
   };
@@ -146,7 +146,7 @@ export default function MemberDetail() {
         <main className="flex-1 p-6 overflow-y-auto">
           <div className="max-w-4xl mx-auto">
             <button onClick={() => navigate('/members')} className="mb-6 flex items-center gap-2 text-shm-red hover:text-red-700 font-semibold">
-              <ArrowLeft size={20} />Retour aux membres
+              <ArrowRight size={20} />العودة إلى الأعضاء
             </button>
 
             {error && (
@@ -158,13 +158,13 @@ export default function MemberDetail() {
             {isLoading && (
               <div className="flex items-center justify-center py-12">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red" />
-                <p className="ml-2 text-gray-600">Chargement du membre...</p>
+                <p className="ms-2 text-gray-600">جارٍ تحميل بيانات العضو...</p>
               </div>
             )}
 
             {!isLoading && !error && !member && (
               <div className="bg-white rounded-lg shadow-md p-8 text-center">
-                <p className="text-gray-500">Membre introuvable</p>
+                <p className="text-gray-500">العضو غير موجود</p>
               </div>
             )}
 
@@ -175,7 +175,7 @@ export default function MemberDetail() {
                     <h1 className="text-3xl font-bold text-gray-900">{member.first_name || '—'} {member.last_name || ''}</h1>
                     {isFromCache && (
                       <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-3 py-1">
-                        <WifiOff size={14} />Données hors-ligne (dernière synchro locale)
+                        <WifiOff size={14} />بيانات غير متصلة (آخر مزامنة محلية)
                       </span>
                     )}
                   </div>
@@ -183,18 +183,18 @@ export default function MemberDetail() {
                     <button
                       onClick={() => setIsEditing(true)}
                       disabled={isFromCache}
-                      title={isFromCache ? 'Connexion requise pour modifier' : undefined}
+                      title={isFromCache ? 'يلزم الاتصال للتعديل' : undefined}
                       className="flex items-center gap-2 border border-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      <Pencil size={16} />Modifier
+                      <Pencil size={16} />تعديل
                     </button>
                     <button
                       onClick={() => setIsDeleting(true)}
                       disabled={isFromCache}
-                      title={isFromCache ? 'Connexion requise pour supprimer' : undefined}
+                      title={isFromCache ? 'يلزم الاتصال للحذف' : undefined}
                       className="flex items-center gap-2 border border-red-200 text-red-600 font-semibold px-4 py-2 rounded-lg hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      <Trash2 size={16} />Supprimer
+                      <Trash2 size={16} />حذف
                     </button>
                   </div>
                 </div>
@@ -281,7 +281,7 @@ function EditMemberModal({
       });
       onSaved();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Impossible d'enregistrer");
+      setError(err instanceof Error ? err.message : 'تعذر الحفظ');
       setSaving(false);
     }
   };
@@ -290,7 +290,7 @@ function EditMemberModal({
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4 py-8">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-bold text-gray-900">Modifier {member.first_name} {member.last_name}</h2>
+          <h2 className="text-lg font-bold text-gray-900">تعديل {member.first_name} {member.last_name}</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
             <X size={20} />
           </button>
@@ -340,7 +340,7 @@ function EditMemberModal({
             onClick={onClose}
             className="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50"
           >
-            Annuler
+            إلغاء
           </button>
           <button
             onClick={handleSave}
@@ -348,7 +348,7 @@ function EditMemberModal({
             className="flex-1 flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-50"
           >
             {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-            {saving ? 'Enregistrement...' : 'Enregistrer'}
+            {saving ? 'جارٍ الحفظ...' : 'حفظ'}
           </button>
         </div>
       </div>
@@ -379,17 +379,17 @@ function ConfirmDeleteModal({
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-red-700">Supprimer ce membre ?</h2>
+          <h2 className="text-lg font-bold text-red-700">حذف هذا العضو؟</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
             <X size={20} />
           </button>
         </div>
         <p className="text-sm text-gray-600 mb-4">
-          Cette action est <strong>irréversible</strong>. Elle supprime définitivement la fiche de{' '}
-          <strong>{expected || 'ce membre'}</strong>, son compte de connexion sur l'app membre, et son historique de présence.
+          هذا الإجراء <strong>لا رجعة فيه</strong>. سيتم حذف بطاقة{' '}
+          <strong>{expected || 'هذا العضو'}</strong> وحساب دخوله إلى تطبيق العضو وسجل حضوره نهائيًا.
         </p>
         <p className="text-sm text-gray-600 mb-2">
-          Tapez le nom complet <strong>{expected}</strong> pour confirmer :
+          اكتب الاسم الكامل <strong>{expected}</strong> للتأكيد:
         </p>
         <input
           type="text"
@@ -403,7 +403,7 @@ function ConfirmDeleteModal({
             onClick={onClose}
             className="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50"
           >
-            Annuler
+            إلغاء
           </button>
           <button
             onClick={handleConfirm}
@@ -411,7 +411,7 @@ function ConfirmDeleteModal({
             className="flex-1 flex items-center justify-center gap-2 bg-red-600 text-white font-semibold py-3 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {deleting ? <Loader2 size={18} className="animate-spin" /> : <Trash2 size={18} />}
-            {deleting ? 'Suppression...' : 'Supprimer définitivement'}
+            {deleting ? 'جارٍ الحذف...' : 'حذف نهائي'}
           </button>
         </div>
       </div>

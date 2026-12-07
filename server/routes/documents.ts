@@ -67,7 +67,7 @@ router.get("/", async (req, res) => {
 
   if (error) {
     console.error("Documents list error:", error);
-    return res.status(500).json({ error: "Impossible de charger les documents." });
+    return res.status(500).json({ error: "تعذّر تحميل المستندات." });
   }
 
   return res.json({ documents: await withSignedUrls(userId, data ?? []) });
@@ -99,7 +99,7 @@ router.post("/", async (req, res) => {
     pdf.length > MAX_PDF_BYTES ||
     pdf.subarray(0, 5).toString("latin1") !== "%PDF-"
   ) {
-    return res.status(400).json({ error: "Données du document invalides." });
+    return res.status(400).json({ error: "بيانات المستند غير صالحة." });
   }
 
   const userId = req.user_id as string;
@@ -112,7 +112,7 @@ router.post("/", async (req, res) => {
   });
   if (uploadError) {
     console.error("Document upload error:", uploadError);
-    return res.status(500).json({ error: "Impossible d'enregistrer le fichier PDF." });
+    return res.status(500).json({ error: "تعذّر حفظ ملف PDF." });
   }
 
   const { data, error } = await getServerSupabase()
@@ -132,7 +132,7 @@ router.post("/", async (req, res) => {
   if (error) {
     console.error("Document insert error:", error);
     await bucket.remove([storagePath(userId, id)]);
-    return res.status(500).json({ error: "Impossible d'enregistrer le document." });
+    return res.status(500).json({ error: "تعذّر حفظ المستند." });
   }
 
   return res.status(201).json({ document: { ...data, url: await signedUrlFor(userId, id) } });
@@ -142,7 +142,7 @@ router.patch("/:id", async (req, res) => {
   const id = req.params.id;
   const categoryCode = (req.body as { category_code?: unknown } | undefined)?.category_code;
   if (!UUID_PATTERN.test(id) || typeof categoryCode !== "string" || !CATEGORY_CODE_PATTERN.test(categoryCode)) {
-    return res.status(400).json({ error: "Données de catégorie invalides." });
+    return res.status(400).json({ error: "بيانات الفئة غير صالحة." });
   }
 
   const { data, error } = await getServerSupabase()
@@ -154,10 +154,10 @@ router.patch("/:id", async (req, res) => {
 
   if (error) {
     console.error("Document category update error:", error);
-    return res.status(500).json({ error: "Impossible de mettre à jour la catégorie." });
+    return res.status(500).json({ error: "تعذّر تحديث الفئة." });
   }
   if (!data?.length) {
-    return res.status(404).json({ error: "Document introuvable." });
+    return res.status(404).json({ error: "المستند غير موجود." });
   }
 
   return res.json({ document: { ...data[0], url: await signedUrlFor(req.user_id as string, id) } });
@@ -166,7 +166,7 @@ router.patch("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   const id = req.params.id;
   if (!UUID_PATTERN.test(id)) {
-    return res.status(400).json({ error: "Identifiant de document invalide." });
+    return res.status(400).json({ error: "معرّف المستند غير صالح." });
   }
 
   const userId = req.user_id as string;
@@ -179,10 +179,10 @@ router.delete("/:id", async (req, res) => {
 
   if (error) {
     console.error("Document delete error:", error);
-    return res.status(500).json({ error: "Impossible de supprimer le document." });
+    return res.status(500).json({ error: "تعذّر حذف المستند." });
   }
   if (!data?.length) {
-    return res.status(404).json({ error: "Document introuvable." });
+    return res.status(404).json({ error: "المستند غير موجود." });
   }
 
   const { error: removeError } = await getServerSupabase().storage.from(STORAGE_BUCKET).remove([storagePath(userId, id)]);

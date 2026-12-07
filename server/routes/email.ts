@@ -62,12 +62,12 @@ router.post("/send-verification-pin", async (req, res) => {
   const firstName = typeof req.body?.firstName === "string" ? req.body.firstName.trim() : "";
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: "Adresse e-mail invalide" });
+    return res.status(400).json({ error: "البريد الإلكتروني غير صالح" });
   }
 
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
     console.error("send-verification-pin: SMTP_* env vars are not configured.");
-    return res.status(500).json({ error: "Envoi d'e-mail non configuré côté serveur" });
+    return res.status(500).json({ error: "إرسال البريد الإلكتروني غير مُهيّأ على الخادم" });
   }
 
   const pin = generatePin();
@@ -77,7 +77,7 @@ router.post("/send-verification-pin", async (req, res) => {
     const { error: insertError } = await supabase.from("pins").insert({ email, pin, used: false });
     if (insertError) {
       console.error("send-verification-pin: could not store PIN:", insertError);
-      return res.status(500).json({ error: "Impossible de générer le code de confirmation" });
+      return res.status(500).json({ error: "تعذّر إنشاء رمز التأكيد" });
     }
 
     await transporter.sendMail({
@@ -90,7 +90,7 @@ router.post("/send-verification-pin", async (req, res) => {
     res.json({ success: true });
   } catch (error) {
     console.error("send-verification-pin error:", error);
-    res.status(500).json({ error: "Impossible d'envoyer le code de confirmation" });
+    res.status(500).json({ error: "تعذّر إرسال رمز التأكيد" });
   }
 });
 
@@ -107,7 +107,7 @@ router.post("/verify-email-pin", async (req, res) => {
   const pin = typeof req.body?.pin === "string" || typeof req.body?.pin === "number" ? String(req.body.pin).trim() : "";
 
   if (!email || !pin) {
-    return res.status(400).json({ error: "E-mail et code requis" });
+    return res.status(400).json({ error: "البريد الإلكتروني والرمز مطلوبان" });
   }
 
   try {
@@ -123,14 +123,14 @@ router.post("/verify-email-pin", async (req, res) => {
 
     if (selectError) {
       console.error("verify-email-pin: could not read PIN:", selectError);
-      return res.status(500).json({ error: "Impossible de vérifier le code" });
+      return res.status(500).json({ error: "تعذّر التحقق من الرمز" });
     }
-    if (!entry) return res.status(400).json({ error: "Aucun code trouvé pour cet e-mail" });
-    if (entry.used) return res.status(400).json({ error: "Ce code a déjà été utilisé" });
+    if (!entry) return res.status(400).json({ error: "لا يوجد رمز لهذا البريد الإلكتروني" });
+    if (entry.used) return res.status(400).json({ error: "تم استخدام هذا الرمز بالفعل" });
     if (new Date(entry.generated_at).getTime() + PIN_TTL_MS <= Date.now()) {
-      return res.status(400).json({ error: "Ce code a expiré, demandez-en un nouveau" });
+      return res.status(400).json({ error: "انتهت صلاحية هذا الرمز، اطلب رمزاً جديداً" });
     }
-    if (entry.pin !== pin) return res.status(400).json({ error: "Code incorrect" });
+    if (entry.pin !== pin) return res.status(400).json({ error: "الرمز غير صحيح" });
 
     const { data: consumed, error: updateError } = await supabase
       .from("pins")
@@ -141,7 +141,7 @@ router.post("/verify-email-pin", async (req, res) => {
       .maybeSingle();
 
     if (updateError || !consumed) {
-      return res.status(400).json({ error: "Ce code a déjà été utilisé" });
+      return res.status(400).json({ error: "تم استخدام هذا الرمز بالفعل" });
     }
 
     const { error: chefUpdateError } = await supabase
@@ -151,13 +151,13 @@ router.post("/verify-email-pin", async (req, res) => {
 
     if (chefUpdateError) {
       console.error("verify-email-pin: could not stamp user_chefs:", chefUpdateError);
-      return res.status(500).json({ error: "Code valide mais confirmation impossible, contactez un administrateur" });
+      return res.status(500).json({ error: "الرمز صحيح لكن تعذّر التأكيد، تواصل مع أحد المسؤولين" });
     }
 
     res.json({ success: true });
   } catch (error) {
     console.error("verify-email-pin error:", error);
-    res.status(500).json({ error: "Impossible de vérifier le code" });
+    res.status(500).json({ error: "تعذّر التحقق من الرمز" });
   }
 });
 

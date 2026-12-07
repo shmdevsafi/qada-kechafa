@@ -28,7 +28,7 @@ export function filterItems<T extends FilterableItem>(items: T[], filters: ListF
     if (filters.to && day > filters.to) return false;
 
     if (query) {
-      const displayDate = new Date(item.created_at).toLocaleDateString("fr-FR");
+      const displayDate = new Date(item.created_at).toLocaleDateString("ar");
       const searchable = `${getTitle(item)} ${day} ${displayDate}`.toLowerCase();
       if (!searchable.includes(query)) return false;
     }

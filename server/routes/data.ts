@@ -94,7 +94,7 @@ async function withMemberLabels<T extends { patrol_id: number | null; role_id: n
 
 function fail(res: Response, label: string, error: unknown, status = 500) {
   console.error(`[data] ${label}:`, error);
-  return res.status(status).json({ error: "Impossible de charger les données.", data: null });
+  return res.status(status).json({ error: "تعذّر تحميل البيانات.", data: null });
 }
 
 // Tableau de bord : compteurs + activité récente en un seul appel.
@@ -175,7 +175,7 @@ router.get("/members-status", async (_req, res) => {
 
 router.get("/members/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   try {
     const { data, error } = await getServerSupabase()
       .from("users")
@@ -185,7 +185,7 @@ router.get("/members/:id", async (req, res) => {
       .eq("id", id)
       .maybeSingle();
     if (error) return fail(res, "member", error);
-    if (!data) return res.status(404).json({ error: "Membre introuvable", data: null });
+    if (!data) return res.status(404).json({ error: "العضو غير موجود", data: null });
     const [member] = await withMemberLabels([data]);
     return res.json({ data: member });
   } catch (error) {
@@ -208,11 +208,11 @@ router.get("/reports", async (_req, res) => {
 
 router.get("/reports/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   try {
     const { data, error } = await getServerSupabase().from("reports").select("*").eq("id", id).maybeSingle();
     if (error) return fail(res, "report", error);
-    if (!data) return res.status(404).json({ error: "Rapport introuvable", data: null });
+    if (!data) return res.status(404).json({ error: "التقرير غير موجود", data: null });
     return res.json({ data });
   } catch (error) {
     return fail(res, "report", error);
@@ -221,13 +221,13 @@ router.get("/reports/:id", async (req, res) => {
 
 router.patch("/reports/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   const parsed = updateReportSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Champs invalides", details: parsed.error.flatten(), data: null });
+    return res.status(400).json({ error: "حقول غير صالحة", details: parsed.error.flatten(), data: null });
   }
   if (Object.keys(parsed.data).length === 0) {
-    return res.status(400).json({ error: "Aucune modification à enregistrer", data: null });
+    return res.status(400).json({ error: "لا توجد تعديلات للحفظ", data: null });
   }
   try {
     const { data, error } = await getServerSupabase()
@@ -237,7 +237,7 @@ router.patch("/reports/:id", async (req, res) => {
       .select()
       .maybeSingle();
     if (error) return fail(res, "report-update", error);
-    if (!data) return res.status(404).json({ error: "Rapport introuvable", data: null });
+    if (!data) return res.status(404).json({ error: "التقرير غير موجود", data: null });
     return res.json({ data });
   } catch (error) {
     return fail(res, "report-update", error);
@@ -246,11 +246,11 @@ router.patch("/reports/:id", async (req, res) => {
 
 router.delete("/reports/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   try {
     const { data, error } = await getServerSupabase().from("reports").delete().eq("id", id).select("id");
     if (error) return fail(res, "report-delete", error);
-    if (!data?.length) return res.status(404).json({ error: "Rapport introuvable", data: null });
+    if (!data?.length) return res.status(404).json({ error: "التقرير غير موجود", data: null });
     return res.json({ data: { success: true } });
   } catch (error) {
     return fail(res, "report-delete", error);
@@ -259,13 +259,13 @@ router.delete("/reports/:id", async (req, res) => {
 
 router.patch("/ideas/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   const parsed = updateIdeaSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Champs invalides", details: parsed.error.flatten(), data: null });
+    return res.status(400).json({ error: "حقول غير صالحة", details: parsed.error.flatten(), data: null });
   }
   if (Object.keys(parsed.data).length === 0) {
-    return res.status(400).json({ error: "Aucune modification à enregistrer", data: null });
+    return res.status(400).json({ error: "لا توجد تعديلات للحفظ", data: null });
   }
   try {
     const { data, error } = await getServerSupabase()
@@ -275,7 +275,7 @@ router.patch("/ideas/:id", async (req, res) => {
       .select()
       .maybeSingle();
     if (error) return fail(res, "idea-update", error);
-    if (!data) return res.status(404).json({ error: "Idée introuvable", data: null });
+    if (!data) return res.status(404).json({ error: "الفكرة غير موجودة", data: null });
     return res.json({ data });
   } catch (error) {
     return fail(res, "idea-update", error);
@@ -284,11 +284,11 @@ router.patch("/ideas/:id", async (req, res) => {
 
 router.delete("/ideas/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   try {
     const { data, error } = await getServerSupabase().from("ideas").delete().eq("id", id).select("id");
     if (error) return fail(res, "idea-delete", error);
-    if (!data?.length) return res.status(404).json({ error: "Idée introuvable", data: null });
+    if (!data?.length) return res.status(404).json({ error: "الفكرة غير موجودة", data: null });
     return res.json({ data: { success: true } });
   } catch (error) {
     return fail(res, "idea-delete", error);
@@ -310,13 +310,13 @@ router.get("/sessions", async (_req, res) => {
 
 router.patch("/sessions/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   const parsed = updateSessionSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Champs invalides", details: parsed.error.flatten(), data: null });
+    return res.status(400).json({ error: "حقول غير صالحة", details: parsed.error.flatten(), data: null });
   }
   if (Object.keys(parsed.data).length === 0) {
-    return res.status(400).json({ error: "Aucune modification à enregistrer", data: null });
+    return res.status(400).json({ error: "لا توجد تعديلات للحفظ", data: null });
   }
   try {
     const { data, error } = await getServerSupabase()
@@ -326,7 +326,7 @@ router.patch("/sessions/:id", async (req, res) => {
       .select()
       .maybeSingle();
     if (error) return fail(res, "session-update", error);
-    if (!data) return res.status(404).json({ error: "Séance introuvable", data: null });
+    if (!data) return res.status(404).json({ error: "الجلسة غير موجودة", data: null });
     return res.json({ data });
   } catch (error) {
     return fail(res, "session-update", error);
@@ -335,11 +335,11 @@ router.patch("/sessions/:id", async (req, res) => {
 
 router.delete("/sessions/:id", async (req, res) => {
   const { id } = req.params;
-  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "Identifiant invalide", data: null });
+  if (!ID_PATTERN.test(id)) return res.status(400).json({ error: "معرّف غير صالح", data: null });
   try {
     const { data, error } = await getServerSupabase().from("sessions").delete().eq("id", id).select("id");
     if (error) return fail(res, "session-delete", error);
-    if (!data?.length) return res.status(404).json({ error: "Séance introuvable", data: null });
+    if (!data?.length) return res.status(404).json({ error: "الجلسة غير موجودة", data: null });
     return res.json({ data: { success: true } });
   } catch (error) {
     return fail(res, "session-delete", error);
@@ -368,7 +368,7 @@ router.get("/account", async (req, res) => {
       .eq("id", req.user_id as string)
       .maybeSingle();
     if (error) return fail(res, "account", error);
-    if (!data) return res.status(404).json({ error: "Profil introuvable", data: null });
+    if (!data) return res.status(404).json({ error: "الملف الشخصي غير موجود", data: null });
     return res.json({ data });
   } catch (error) {
     return fail(res, "account", error);
@@ -385,10 +385,10 @@ const updateAccountSchema = z
 router.patch("/account", async (req, res) => {
   const parsed = updateAccountSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Champs invalides", details: parsed.error.flatten(), data: null });
+    return res.status(400).json({ error: "حقول غير صالحة", details: parsed.error.flatten(), data: null });
   }
   if (Object.keys(parsed.data).length === 0) {
-    return res.status(400).json({ error: "Aucune modification à enregistrer", data: null });
+    return res.status(400).json({ error: "لا توجد تعديلات للحفظ", data: null });
   }
   try {
     const { data, error } = await getServerSupabase()
@@ -398,7 +398,7 @@ router.patch("/account", async (req, res) => {
       .select("id, cin, first_name, last_name, date_of_birth, phone, role, email, created_at, updated_at, email_verified_at")
       .maybeSingle();
     if (error) return fail(res, "account-update", error);
-    if (!data) return res.status(404).json({ error: "Profil introuvable", data: null });
+    if (!data) return res.status(404).json({ error: "الملف الشخصي غير موجود", data: null });
     return res.json({ data });
   } catch (error) {
     return fail(res, "account-update", error);
@@ -422,12 +422,12 @@ router.post("/session-image", async (req, res) => {
   const extension = IMAGE_TYPES[contentType];
 
   if (!extension || !dataBase64) {
-    return res.status(400).json({ error: "Image invalide (JPEG, PNG, WebP ou GIF).", data: null });
+    return res.status(400).json({ error: "صورة غير صالحة (JPEG أو PNG أو WebP أو GIF).", data: null });
   }
 
   const buffer = Buffer.from(dataBase64, "base64");
   if (buffer.length === 0 || buffer.length > MAX_IMAGE_BYTES) {
-    return res.status(413).json({ error: "Image trop volumineuse (8 Mo maximum).", data: null });
+    return res.status(413).json({ error: "الصورة كبيرة جداً (8 ميغابايت كحد أقصى).", data: null });
   }
 
   try {

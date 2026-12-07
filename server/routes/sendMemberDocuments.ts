@@ -25,10 +25,10 @@ router.post("/send-documents", requireAuth, async (req, res) => {
   const { to, firstName, lastName, birthDate, generatedId, qrDataUrl, cardUrl, sheetUrl } = req.body ?? {};
 
   if (typeof to !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
-    return res.status(400).json({ error: "Adresse e-mail destinataire invalide" });
+    return res.status(400).json({ error: "عنوان البريد الإلكتروني للمستلم غير صالح" });
   }
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    return res.status(500).json({ error: "Envoi d'e-mail non configure cote serveur" });
+    return res.status(500).json({ error: "إرسال البريد الإلكتروني غير مُهيّأ على الخادم" });
   }
 
   const safeFirst = escapeHtml(firstName);
@@ -37,7 +37,7 @@ router.post("/send-documents", requireAuth, async (req, res) => {
   const safeBirth = escapeHtml(birthDate);
 
   if ((cardUrl && !isSupabaseHttpsUrl(cardUrl)) || (sheetUrl && !isSupabaseHttpsUrl(sheetUrl))) {
-    return res.status(400).json({ error: "Lien de document invalide" });
+    return res.status(400).json({ error: "رابط المستند غير صالح" });
   }
 
   const qrSection = qrDataUrl
@@ -92,7 +92,7 @@ router.post("/send-documents", requireAuth, async (req, res) => {
     res.json({ success: true });
   } catch (error) {
     console.error("send-documents error:", error);
-    res.status(500).json({ error: "Impossible d envoyer les documents" });
+    res.status(500).json({ error: "تعذّر إرسال المستندات" });
   }
 });
 

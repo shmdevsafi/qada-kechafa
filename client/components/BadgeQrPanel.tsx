@@ -45,7 +45,7 @@ export default function BadgeQrPanel() {
     getCachedMembers().then((cached) => {
       const withId = cached
         .filter((m) => m.generated_id)
-        .sort((a, b) => memberLabel(a).localeCompare(memberLabel(b), 'fr'));
+        .sort((a, b) => memberLabel(a).localeCompare(memberLabel(b), 'ar'));
       setMembers(withId);
     });
   }, []);
@@ -69,15 +69,15 @@ export default function BadgeQrPanel() {
       const parsed = await parseMemberBadge(token);
       setWriteCheck(
         parsed.valid && parsed.generatedId === selectedMember.generated_id
-          ? { ok: true, message: `Relecture OK avec la clé du navigateur : ${memberLabel(selectedMember)}.` }
+          ? { ok: true, message: `تمت إعادة القراءة بنجاح بمفتاح المتصفح: ${memberLabel(selectedMember)}.` }
           : {
               ok: false,
               message:
-                "La clé du navigateur ne relit pas ce QR : la clé serveur et VITE_BADGE_ENCRYPTION_KEY sont différentes.",
+                "مفتاح المتصفح لا يقرأ رمز QR هذا: مفتاح الخادم يختلف عن VITE_BADGE_ENCRYPTION_KEY.",
             },
       );
     } catch (err) {
-      setWriteError(err instanceof Error ? err.message : 'Création du QR impossible');
+      setWriteError(err instanceof Error ? err.message : 'تعذر إنشاء رمز QR');
     } finally {
       setWriting(false);
     }
@@ -90,20 +90,20 @@ export default function BadgeQrPanel() {
     try {
       raw = await QrScanner.scanImage(file);
     } catch {
-      setReadCheck({ ok: false, message: 'Aucun QR code lisible dans cette image.' });
+      setReadCheck({ ok: false, message: 'لا يوجد رمز QR قابل للقراءة في هذه الصورة.' });
       setReading(false);
       return;
     }
 
     const parsed = await parseMemberBadge(raw);
     if (!parsed.valid || !parsed.generatedId) {
-      setReadCheck({ ok: false, message: "QR non déchiffrable : ancien format (Q1) ou clé différente." });
+      setReadCheck({ ok: false, message: "تعذر فك تشفير رمز QR: صيغة قديمة (Q1) أو مفتاح مختلف." });
     } else {
       const member = findMemberByGeneratedId(members, parsed.generatedId);
       setReadCheck(
         member
-          ? { ok: true, message: `Badge valide : ${memberLabel(member)} (${member.generated_id}).` }
-          : { ok: false, message: `Badge valide (${parsed.generatedId}) mais absent du cache local.` },
+          ? { ok: true, message: `البطاقة صالحة: ${memberLabel(member)} (${member.generated_id}).` }
+          : { ok: false, message: `البطاقة صالحة (${parsed.generatedId}) لكنها غير موجودة في الذاكرة المحلية.` },
       );
     }
     setReading(false);
@@ -117,23 +117,23 @@ export default function BadgeQrPanel() {
         <div className="bg-shm-red/10 p-2 rounded-lg">
           <QrCode className="text-shm-red" size={24} />
         </div>
-        Badges QR (AES-256)
+        بطاقات QR (AES-256)
       </h2>
 
       {!keyConfigured && (
         <p className="mb-4 text-sm text-red-600">
-          VITE_BADGE_ENCRYPTION_KEY absente de ce build : la lecture des QR est désactivée.
+          مفتاح VITE_BADGE_ENCRYPTION_KEY غير موجود في هذا الإصدار: قراءة رموز QR معطلة.
         </p>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="font-bold text-gray-900 mb-1">Écrire : créer le QR d'un membre</h3>
-          <p className="text-sm text-gray-500 mb-4">Chiffré par le serveur avec BADGE_ENCRYPTION_KEY.</p>
+          <h3 className="font-bold text-gray-900 mb-1">كتابة: إنشاء رمز QR لعضو</h3>
+          <p className="text-sm text-gray-500 mb-4">مشفّر بواسطة الخادم باستخدام BADGE_ENCRYPTION_KEY.</p>
 
           {members.length === 0 ? (
             <p className="text-sm text-gray-500">
-              Aucun membre en cache. Ouvrez la liste des membres en ligne pour la charger.
+              لا يوجد أعضاء في الذاكرة المحلية. افتح قائمة الأعضاء وأنت متصل بالإنترنت لتحميلها.
             </p>
           ) : (
             <>
@@ -147,7 +147,7 @@ export default function BadgeQrPanel() {
                 }}
                 className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white"
               >
-                <option value="">Choisir un membre...</option>
+                <option value="">اختر عضوًا...</option>
                 {members.map((m) => (
                   <option key={m.id} value={m.id}>
                     {memberLabel(m)} — {m.generated_id}
@@ -159,7 +159,7 @@ export default function BadgeQrPanel() {
                 disabled={!selectedId || writing}
                 className="mt-3 w-full bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                {writing ? 'Génération...' : 'Générer le QR'}
+                {writing ? 'جارٍ الإنشاء...' : 'إنشاء رمز QR'}
               </button>
             </>
           )}
@@ -168,14 +168,14 @@ export default function BadgeQrPanel() {
 
           {qrUrl && selectedMember?.generated_id && (
             <div className="mt-4 text-center">
-              <img src={qrUrl} alt={`QR de ${memberLabel(selectedMember)}`} className="mx-auto w-56 h-56" />
+              <img src={qrUrl} alt={`رمز QR لـ ${memberLabel(selectedMember)}`} className="mx-auto w-56 h-56" />
               <a
                 href={qrUrl}
                 download={`badge-${selectedMember.generated_id}.png`}
                 className="mt-3 inline-flex items-center gap-2 text-shm-red font-semibold text-sm"
               >
                 <Download size={16} />
-                Télécharger le PNG
+                تنزيل PNG
               </a>
             </div>
           )}
@@ -184,8 +184,8 @@ export default function BadgeQrPanel() {
         </div>
 
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="font-bold text-gray-900 mb-1">Lire : scanner ou importer un QR</h3>
-          <p className="text-sm text-gray-500 mb-4">Déchiffré dans le navigateur avec VITE_BADGE_ENCRYPTION_KEY.</p>
+          <h3 className="font-bold text-gray-900 mb-1">قراءة: مسح رمز QR أو استيراده</h3>
+          <p className="text-sm text-gray-500 mb-4">يتم فك التشفير في المتصفح باستخدام VITE_BADGE_ENCRYPTION_KEY.</p>
 
           <div className="flex flex-col gap-3">
             <Link
@@ -193,11 +193,11 @@ export default function BadgeQrPanel() {
               className="flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg"
             >
               <Camera size={18} />
-              Scanner avec la caméra
+              المسح بالكاميرا
             </Link>
             <label className="flex items-center justify-center gap-2 border-2 border-gray-300 text-gray-700 font-semibold py-3 rounded-lg cursor-pointer">
               <Upload size={18} />
-              {reading ? 'Lecture...' : 'Importer une image de QR'}
+              {reading ? 'جارٍ القراءة...' : 'استيراد صورة رمز QR'}
               <input
                 type="file"
                 accept="image/*"

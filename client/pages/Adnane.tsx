@@ -59,7 +59,7 @@ function DateField({
         id={id}
         type="text"
         inputMode="numeric"
-        placeholder="JJ-MM-AAAA"
+        placeholder="يوم-شهر-سنة"
         maxLength={10}
         required
         value={value}
@@ -95,15 +95,15 @@ export default function Adnane() {
     const dateFrom = toIsoDate(startDate);
     const dateTo = toIsoDate(endDate);
     if (!dateFrom || !dateTo) {
-      setError('Entrez les deux dates au format JJ-MM-AAAA.');
+      setError('أدخل التاريخين بصيغة يوم-شهر-سنة.');
       return;
     }
     if (dateTo < dateFrom) {
-      setError('La date de fin doit être après la date de début.');
+      setError('يجب أن يكون تاريخ النهاية بعد تاريخ البداية.');
       return;
     }
     if (!question.trim()) {
-      setError('La question centrale est requise.');
+      setError('السؤال المحوري مطلوب.');
       return;
     }
 
@@ -118,7 +118,7 @@ export default function Adnane() {
       });
       setResult(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Une erreur est survenue.');
+      setError(err instanceof Error ? err.message : 'حدث خطأ.');
     } finally {
       setIsLoading(false);
     }
@@ -126,7 +126,7 @@ export default function Adnane() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
 
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
@@ -139,26 +139,26 @@ export default function Adnane() {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900">Adnane.ai</h1>
-                <p className="text-sm text-gray-500">Rapport de séquence à partir des PDF des rapports</p>
+                <p className="text-sm text-gray-500">تقرير السلسلة انطلاقاً من ملفات PDF للتقارير</p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <DateField id="date-debut" label="Date de début" value={startDate} onChange={setStartDate} />
-                <DateField id="date-fin" label="Date de fin" value={endDate} onChange={setEndDate} />
+                <DateField id="date-debut" label="تاريخ البداية" value={startDate} onChange={setStartDate} />
+                <DateField id="date-fin" label="تاريخ النهاية" value={endDate} onChange={setEndDate} />
               </div>
 
               <div>
                 <label htmlFor="question" className="block text-sm font-medium text-gray-700 mb-1">
-                  Question centrale <span className="text-shm-red">*</span>
+                  السؤال المحوري <span className="text-shm-red">*</span>
                 </label>
                 <textarea
                   id="question"
                   rows={3}
                   required
                   maxLength={2000}
-                  placeholder="Ex. Quels objectifs ont été atteints pendant cette séquence ?"
+                  placeholder="مثال: ما الأهداف التي تحققت خلال هذه السلسلة؟"
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   className={INPUT_CLASS}
@@ -167,7 +167,7 @@ export default function Adnane() {
 
               <div>
                 <label htmlFor="remarque" className="block text-sm font-medium text-gray-700 mb-1">
-                  Remarque <span className="text-gray-400 font-normal">(facultatif)</span>
+                  ملاحظة <span className="text-gray-400 font-normal">(اختياري)</span>
                 </label>
                 <textarea
                   id="remarque"
@@ -190,7 +190,7 @@ export default function Adnane() {
                 disabled={isLoading}
                 className="w-full bg-shm-red text-white py-2.5 rounded-lg font-medium hover:bg-red-700 disabled:opacity-60"
               >
-                {isLoading ? 'Analyse en cours…' : 'Générer le rapport'}
+                {isLoading ? 'جارٍ التحليل…' : 'إنشاء التقرير'}
               </button>
             </form>
           </div>
@@ -199,12 +199,12 @@ export default function Adnane() {
             <div className="bg-white rounded-2xl shadow-md p-6 md:p-8 max-w-2xl mx-auto">
               <div className="flex items-center gap-2 text-gray-900">
                 <FileText size={18} className="text-shm-red" />
-                <h2 className="text-lg font-semibold">Rapport de séquence</h2>
+                <h2 className="text-lg font-semibold">تقرير السلسلة</h2>
               </div>
               <p className="text-xs text-gray-500 mt-1 mb-4">
-                Du {toDisplayDate(result.meta.dateFrom)} au {toDisplayDate(result.meta.dateTo)} ·{' '}
-                {result.meta.pdfCount} PDF analysé{result.meta.pdfCount > 1 ? 's' : ''}
-                {result.meta.skippedCount > 0 && ` · ${result.meta.skippedCount} ignoré${result.meta.skippedCount > 1 ? 's' : ''}`}
+                من {toDisplayDate(result.meta.dateFrom)} إلى {toDisplayDate(result.meta.dateTo)} ·{' '}
+                {result.meta.pdfCount} ملف PDF تم تحليله
+                {result.meta.skippedCount > 0 && ` · تم تجاهل ${result.meta.skippedCount} ملف`}
               </p>
               {pdfUrl && (
                 <div className="flex flex-wrap gap-3">
@@ -214,14 +214,14 @@ export default function Adnane() {
                     rel="noopener noreferrer"
                     className="bg-shm-red text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700"
                   >
-                    Ouvrir le PDF
+                    فتح ملف PDF
                   </a>
                   <a
                     href={pdfUrl}
                     download={result.fileName}
                     className="border border-gray-300 text-gray-800 px-4 py-2 rounded-lg font-medium hover:bg-gray-50"
                   >
-                    Télécharger
+                    تنزيل
                   </a>
                 </div>
               )}

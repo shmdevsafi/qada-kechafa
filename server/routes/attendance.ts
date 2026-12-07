@@ -368,7 +368,7 @@ router.post("/scans/sync", requireOfflineAccess, async (req, res) => {
   }
 
   const key = process.env.BADGE_ENCRYPTION_KEY;
-  if (!key) return res.status(500).json({ error: "Chiffrement des badges non configuré" });
+  if (!key) return res.status(500).json({ error: "تشفير الشارات غير مُهيّأ" });
 
   const { device_id: deviceId, scans } = parsed.data;
   const supabase = getServerSupabase();
@@ -471,16 +471,16 @@ const MAX_RANGE_DAYS = 366;
  */
 router.get("/absences", requireAuth, async (req, res) => {
   const parsed = absencesQuerySchema.safeParse(req.query);
-  if (!parsed.success) return res.status(400).json({ error: "Paramètres de période invalides" });
+  if (!parsed.success) return res.status(400).json({ error: "معلمات الفترة غير صالحة" });
 
   const { from, to, tz_offset_minutes: offsetMinutes } = parsed.data;
   const startMs = Date.parse(`${from}T00:00:00Z`) - offsetMinutes * 60_000;
   const endMs = Date.parse(`${to}T00:00:00Z`) + 24 * 60 * 60 * 1000 - 1 - offsetMinutes * 60_000;
   if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs < startMs) {
-    return res.status(400).json({ error: "Période invalide" });
+    return res.status(400).json({ error: "الفترة غير صالحة" });
   }
   if (endMs - startMs > MAX_RANGE_DAYS * 24 * 60 * 60 * 1000) {
-    return res.status(400).json({ error: "Période trop longue (366 jours maximum)" });
+    return res.status(400).json({ error: "الفترة طويلة جداً (366 يوماً كحد أقصى)" });
   }
 
   try {
@@ -522,7 +522,7 @@ router.get("/absences", requireAuth, async (req, res) => {
     });
   } catch (error) {
     console.error("Attendance absences error:", error);
-    return res.status(500).json({ error: "Impossible de calculer les absences" });
+    return res.status(500).json({ error: "تعذّر حساب الغيابات" });
   }
 });
 

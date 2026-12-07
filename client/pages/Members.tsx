@@ -17,16 +17,16 @@ import {
 type Member = CachedMember;
 
 const columns: { key: keyof Member; label: string }[] = [
-  { key: 'last_name', label: 'Nom' },
-  { key: 'first_name', label: 'Prénom' },
-  { key: 'generated_id', label: 'ID' },
-  { key: 'patrol_name', label: 'Patrouille' },
-  { key: 'role_name', label: 'Rôle' },
+  { key: 'last_name', label: 'اسم العائلة' },
+  { key: 'first_name', label: 'الاسم الأول' },
+  { key: 'generated_id', label: 'المعرّف' },
+  { key: 'patrol_name', label: 'الفرقة' },
+  { key: 'role_name', label: 'الدور' },
 ];
 
 const formatValue = (value: Member[keyof Member]) => {
   if (value === null || value === '') return '—';
-  if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
+  if (typeof value === 'boolean') return value ? 'نعم' : 'لا';
   return String(value);
 };
 
@@ -73,8 +73,8 @@ export default function Members() {
         const trusted = await hasAnyOfflineAccess();
 
         if (!trusted) {
-          const message = fetchError instanceof Error ? fetchError.message : 'Erreur inconnue';
-          setError(`Erreur lors du chargement des membres: ${message}`);
+          const message = fetchError instanceof Error ? fetchError.message : 'خطأ غير معروف';
+          setError(`حدث خطأ أثناء تحميل الأعضاء: ${message}`);
           setIsLoading(false);
           return;
         }
@@ -87,7 +87,7 @@ export default function Members() {
 
         if (cached.length === 0) {
           setError(
-            "Aucune donnée hors ligne disponible pour l'instant. Connectez-vous à Internet une première fois pour télécharger la liste des membres.",
+            "لا توجد بيانات غير متصلة متاحة حاليًا. يرجى الاتصال بالإنترنت مرة واحدة لتنزيل قائمة الأعضاء.",
           );
         }
       } finally {
@@ -116,8 +116,8 @@ export default function Members() {
   }, [members, searchTerm, isShowingOfflineData]);
 
   const handleQuickDelete = async (member: Member) => {
-    const fullName = `${member.first_name || ''} ${member.last_name || ''}`.trim() || 'ce membre';
-    if (!window.confirm(`Supprimer définitivement ${fullName} ? Cette action est irréversible (fiche, compte de connexion et historique de présence).`)) {
+    const fullName = `${member.first_name || ''} ${member.last_name || ''}`.trim() || 'هذا العضو';
+    if (!window.confirm(`هل تريد حذف ${fullName} نهائيًا؟ لا يمكن التراجع عن هذا الإجراء (البطاقة وحساب الدخول وسجل الحضور).`)) {
       return;
     }
     setDeletingId(member.id);
@@ -125,7 +125,7 @@ export default function Members() {
       await apiRequest(`${API_BASE_URL}/api/members/${member.id}`, { method: 'DELETE' });
       setMembers((prev) => prev.filter((m) => m.id !== member.id));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Impossible de supprimer ce membre');
+      setError(err instanceof Error ? err.message : 'تعذر حذف هذا العضو');
     } finally {
       setDeletingId(null);
     }
@@ -134,14 +134,14 @@ export default function Members() {
   const renderValue = (member: Member, key: keyof Member) => {
     const value = member[key];
     if ((key === 'pdf_url' || key === 'qr_code_url') && typeof value === 'string' && value) {
-      return <a href={value} target="_blank" rel="noreferrer" className="text-shm-red hover:text-red-700 underline">Ouvrir</a>;
+      return <a href={value} target="_blank" rel="noreferrer" className="text-shm-red hover:text-red-700 underline">فتح</a>;
     }
     return formatValue(value);
   };
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="flex-1 container mx-auto px-4 py-8">
@@ -149,20 +149,20 @@ export default function Members() {
             <div className="mb-6 flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
               <WifiOff className="text-amber-600 flex-shrink-0" size={20} />
               <p className="text-sm text-amber-800">
-                Mode hors ligne — données{' '}
+                وضع عدم الاتصال — بيانات{' '}
                 {offlineSyncedAt
-                  ? `synchronisées le ${offlineSyncedAt.toLocaleString('fr-FR')}`
-                  : 'locales'}
+                  ? `تمت مزامنتها في ${offlineSyncedAt.toLocaleString('ar')}`
+                  : 'محلية'}
                 .
               </p>
             </div>
           )}
           {error && <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg"><p className="text-red-700 text-sm font-medium">{error}</p></div>}
-          <div className="mb-8"><h1 className="section-title">Gestion des Membres</h1><p className="text-gray-600">{filteredMembers.length} membre{filteredMembers.length !== 1 ? 's' : ''} au total</p></div>
-          <div className="mb-6 relative"><Search className="absolute left-3 top-3 text-gray-400" size={20} /><input type="text" placeholder="Rechercher par nom, prénom ou patrouille..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red" /></div>
-          {isLoading && <div className="flex items-center justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red" /><p className="ml-2 text-gray-600">Chargement des membres...</p></div>}
+          <div className="mb-8"><h1 className="section-title">إدارة الأعضاء</h1><p className="text-gray-600">{filteredMembers.length} عضو إجمالاً</p></div>
+          <div className="mb-6 relative"><Search className="absolute start-3 top-3 text-gray-400" size={20} /><input type="text" placeholder="ابحث بالاسم العائلي أو الاسم الأول أو الفرقة..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} className="w-full ps-10 pe-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red" /></div>
+          {isLoading && <div className="flex items-center justify-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red" /><p className="ms-2 text-gray-600">جارٍ تحميل الأعضاء...</p></div>}
           {!isLoading && <div className="bg-white rounded-lg shadow-md overflow-hidden">
-            {filteredMembers.length > 0 ? <div className="overflow-x-auto"><table className="w-full"><thead className="bg-gray-100 border-b border-gray-200"><tr>{columns.map((column) => <th key={column.key} className="px-6 py-3 text-left text-sm font-semibold text-gray-900 whitespace-nowrap">{column.label}</th>)}<th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Actions</th></tr></thead><tbody className="divide-y divide-gray-200">{filteredMembers.map((member) => <tr key={member.id} className="hover:bg-gray-50 transition-colors">{columns.map((column) => <td key={column.key} className="px-6 py-4 text-sm text-gray-600 align-top">{renderValue(member, column.key)}</td>)}<td className="px-6 py-4"><div className="flex items-center gap-1"><button onClick={() => navigate(`/members/${member.id}`)} className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Afficher plus" aria-label={`Afficher plus pour ${member.first_name || ''} ${member.last_name || ''}`}><Eye size={18} /></button><button onClick={() => navigate(`/members/${member.id}?edit=1`)} disabled={isShowingOfflineData} title={isShowingOfflineData ? 'Connexion requise pour modifier' : 'Modifier'} aria-label={`Modifier ${member.first_name || ''} ${member.last_name || ''}`} className="p-2 text-gray-600 hover:bg-gray-100 rounded transition-colors disabled:opacity-30 disabled:cursor-not-allowed"><Pencil size={18} /></button><button onClick={() => handleQuickDelete(member)} disabled={isShowingOfflineData || deletingId === member.id} title={isShowingOfflineData ? 'Connexion requise pour supprimer' : 'Supprimer'} aria-label={`Supprimer ${member.first_name || ''} ${member.last_name || ''}`} className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors disabled:opacity-30 disabled:cursor-not-allowed">{deletingId === member.id ? <Loader2 size={18} className="animate-spin" /> : <Trash2 size={18} />}</button></div></td></tr>)}</tbody></table></div> : <div className="px-6 py-12 text-center"><p className="text-gray-500 text-sm">{searchTerm ? 'Aucun membre ne correspond à votre recherche' : 'Aucun membre enregistré'}</p></div>}
+            {filteredMembers.length > 0 ? <div className="overflow-x-auto"><table className="w-full"><thead className="bg-gray-100 border-b border-gray-200"><tr>{columns.map((column) => <th key={column.key} className="px-6 py-3 text-start text-sm font-semibold text-gray-900 whitespace-nowrap">{column.label}</th>)}<th className="px-6 py-3 text-start text-sm font-semibold text-gray-900">الإجراءات</th></tr></thead><tbody className="divide-y divide-gray-200">{filteredMembers.map((member) => <tr key={member.id} className="hover:bg-gray-50 transition-colors">{columns.map((column) => <td key={column.key} className="px-6 py-4 text-sm text-gray-600 align-top">{renderValue(member, column.key)}</td>)}<td className="px-6 py-4"><div className="flex items-center gap-1"><button onClick={() => navigate(`/members/${member.id}`)} className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="عرض المزيد" aria-label={`عرض المزيد لـ ${member.first_name || ''} ${member.last_name || ''}`}><Eye size={18} /></button><button onClick={() => navigate(`/members/${member.id}?edit=1`)} disabled={isShowingOfflineData} title={isShowingOfflineData ? 'يلزم الاتصال للتعديل' : 'تعديل'} aria-label={`تعديل ${member.first_name || ''} ${member.last_name || ''}`} className="p-2 text-gray-600 hover:bg-gray-100 rounded transition-colors disabled:opacity-30 disabled:cursor-not-allowed"><Pencil size={18} /></button><button onClick={() => handleQuickDelete(member)} disabled={isShowingOfflineData || deletingId === member.id} title={isShowingOfflineData ? 'يلزم الاتصال للحذف' : 'حذف'} aria-label={`حذف ${member.first_name || ''} ${member.last_name || ''}`} className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors disabled:opacity-30 disabled:cursor-not-allowed">{deletingId === member.id ? <Loader2 size={18} className="animate-spin" /> : <Trash2 size={18} />}</button></div></td></tr>)}</tbody></table></div> : <div className="px-6 py-12 text-center"><p className="text-gray-500 text-sm">{searchTerm ? 'لا يوجد عضو يطابق بحثك' : 'لا يوجد أعضاء مسجّلون'}</p></div>}
           </div>}
         </main>
       </div>

@@ -35,6 +35,6 @@ export function DocumentCategoryProvider({ children }: { children: ReactNode }) 
 
 export function useDocumentCategory() {
   const context = useContext(DocumentCategoryContext);
-  if (!context) throw new Error("useDocumentCategory doit être utilisé dans DocumentCategoryProvider.");
+  if (!context) throw new Error("يجب استخدام useDocumentCategory داخل DocumentCategoryProvider.");
   return context;
 }

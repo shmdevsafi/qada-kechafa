@@ -79,22 +79,22 @@ const MAX_NOTE_LENGTH = 2000;
 router.post("/", async (req: Request, res: Response) => {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(503).json({ error: "Service IA non configuré." });
+    return res.status(503).json({ error: "خدمة الذكاء الاصطناعي غير مُهيّأة." });
   }
 
   const { dateFrom, dateTo, question, remark } = req.body ?? {};
   if (!isIsoDate(dateFrom) || !isIsoDate(dateTo)) {
     return res.status(400).json({
-      error: "dateFrom et dateTo sont requis au format YYYY-MM-DD.",
+      error: "يجب أن تكون dateFrom وdateTo بصيغة YYYY-MM-DD.",
     });
   }
 
   if (new Date(dateTo) < new Date(dateFrom)) {
-    return res.status(400).json({ error: "dateTo doit être après dateFrom." });
+    return res.status(400).json({ error: "يجب أن يكون dateTo بعد dateFrom." });
   }
 
   if (typeof question !== "string" || !question.trim() || question.length > MAX_NOTE_LENGTH) {
-    return res.status(400).json({ error: "La question centrale est requise (2000 caractères maximum)." });
+    return res.status(400).json({ error: "السؤال المحوري مطلوب (2000 حرف كحد أقصى)." });
   }
   const note = typeof remark === "string" ? remark.trim().slice(0, MAX_NOTE_LENGTH) : "";
 
@@ -112,7 +112,7 @@ router.post("/", async (req: Request, res: Response) => {
 
     if (!reports || reports.length === 0) {
       return res.status(404).json({
-        error: `Aucun rapport avec PDF entre ${dateFrom} et ${dateTo}.`,
+        error: `لا يوجد تقرير بملف PDF بين ${dateFrom} و${dateTo}.`,
       });
     }
 
@@ -135,7 +135,7 @@ router.post("/", async (req: Request, res: Response) => {
       totalBytes += bytes.length;
       if (totalBytes > MAX_PDF_TOTAL_BYTES) {
         return res.status(413).json({
-          error: "Les PDF de cette période sont trop volumineux. Réduisez la période.",
+          error: "ملفات PDF لهذه الفترة كبيرة جداً. قلّص الفترة.",
         });
       }
 
@@ -148,7 +148,7 @@ router.post("/", async (req: Request, res: Response) => {
     }
 
     if (pdfs.length === 0) {
-      return res.status(422).json({ error: "Aucun PDF exploitable pour cette période." });
+      return res.status(422).json({ error: "لا توجد ملفات PDF صالحة لهذه الفترة." });
     }
 
     const parts: Part[] = [
@@ -219,7 +219,7 @@ router.post("/", async (req: Request, res: Response) => {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[ai/sequence-report]", msg);
     return res.status(502).json({
-      error: "Impossible de générer le rapport de séquence. Réessayez.",
+      error: "تعذّر إنشاء تقرير التسلسل. أعد المحاولة.",
     });
   }
 });

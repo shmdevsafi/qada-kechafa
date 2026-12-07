@@ -35,7 +35,7 @@ export async function registerChef(data: {
 
     if (!response.ok || !result) {
       return {
-        error: result?.error || 'Erreur lors de l\'inscription',
+        error: result?.error || 'خطأ أثناء التسجيل',
         data: null,
       };
     }
@@ -47,7 +47,7 @@ export async function registerChef(data: {
   } catch (err) {
     console.error('Registration error:', err);
     return {
-      error: 'Erreur lors de l\'inscription',
+      error: 'خطأ أثناء التسجيل',
       data: null,
     };
   }
@@ -67,12 +67,12 @@ export async function sendVerificationPin(email: string, firstName?: string) {
     });
     const result = await response.json().catch(() => null);
     if (!response.ok || !result) {
-      return { error: result?.error || "Impossible d'envoyer le code de confirmation" };
+      return { error: result?.error || "تعذّر إرسال رمز التأكيد" };
     }
     return { error: null };
   } catch (err) {
     console.error('sendVerificationPin error:', err);
-    return { error: "Impossible d'envoyer le code de confirmation" };
+    return { error: "تعذّر إرسال رمز التأكيد" };
   }
 }
 
@@ -85,12 +85,12 @@ export async function verifyEmailPin(email: string, pin: string) {
     });
     const result = await response.json().catch(() => null);
     if (!response.ok || !result) {
-      return { error: result?.error || 'Code invalide' };
+      return { error: result?.error || 'الرمز غير صالح' };
     }
     return { error: null };
   } catch (err) {
     console.error('verifyEmailPin error:', err);
-    return { error: 'Impossible de vérifier le code' };
+    return { error: 'تعذّر التحقق من الرمز' };
   }
 }
 
@@ -124,7 +124,7 @@ export async function loginChef(cin: string, password: string, firstName = '', l
 
     if (!response.ok) {
       return {
-        error: result.error || 'CIN ou mot de passe incorrect',
+        error: result.error || 'رقم البطاقة الوطنية أو كلمة المرور غير صحيحة',
         errorCode: result.error_code as string | undefined,
         email: result.email as string | undefined,
         data: null,
@@ -163,7 +163,7 @@ export async function loginChef(cin: string, password: string, firstName = '', l
   } catch (err) {
     console.error('[ERROR] Exception dans loginChef:', err);
     return {
-      error: 'Erreur lors de la connexion',
+      error: 'خطأ أثناء تسجيل الدخول',
       data: null,
     };
   }

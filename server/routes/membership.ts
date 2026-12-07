@@ -31,13 +31,13 @@ router.get("/list", requireAuth, async (_req, res) => {
 
     if (error) {
       console.error("Membership list error:", error);
-      return res.status(500).json({ error: "Impossible de charger les membres" });
+      return res.status(500).json({ error: "تعذّر تحميل الأعضاء" });
     }
 
     res.json({ members: members ?? [] });
   } catch (error) {
     console.error("Membership list error:", error);
-    res.status(500).json({ error: "Impossible de charger les membres" });
+    res.status(500).json({ error: "تعذّر تحميل الأعضاء" });
   }
 });
 
@@ -77,13 +77,13 @@ router.post("/update", requireAuth, async (req, res) => {
 
     if (error) {
       console.error("Membership update error:", error);
-      return res.status(500).json({ error: "Impossible d'enregistrer la modification" });
+      return res.status(500).json({ error: "تعذّر حفظ التعديل" });
     }
 
     res.json({ success: true });
   } catch (error) {
     console.error("Membership update error:", error);
-    res.status(500).json({ error: "Impossible d'enregistrer la modification" });
+    res.status(500).json({ error: "تعذّر حفظ التعديل" });
   }
 });
 

@@ -67,7 +67,7 @@ export default function AdnaneChatWidget() {
       const data = (await res.json()) as { reply: string };
       setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Erreur inconnue.');
+      setError(e instanceof Error ? e.message : 'خطأ غير معروف.');
     } finally {
       setLoading(false);
     }
@@ -78,8 +78,8 @@ export default function AdnaneChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full overflow-hidden bg-white shadow-lg hover:shadow-xl transition-shadow border-2 border-shm-red"
-          aria-label="Ouvrir Adnane.ai"
+          className="fixed bottom-6 end-6 z-40 w-16 h-16 rounded-full overflow-hidden bg-white shadow-lg hover:shadow-xl transition-shadow border-2 border-shm-red"
+          aria-label="فتح Adnane.ai"
           title="Adnane.ai"
         >
           <img src={ADNANE_IMAGE_URL} alt="Adnane.ai" className="w-full h-full object-cover" />
@@ -87,16 +87,16 @@ export default function AdnaneChatWidget() {
       )}
 
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-3rem)] h-[32rem] max-h-[80vh] bg-white rounded-lg shadow-2xl flex flex-col animate-fade-in">
+        <div className="fixed bottom-6 end-6 z-50 w-96 max-w-[calc(100vw-3rem)] h-[32rem] max-h-[80vh] bg-white rounded-lg shadow-2xl flex flex-col animate-fade-in">
           <div className="bg-gradient-to-r from-shm-red to-shm-purple text-white p-4 rounded-t-lg flex items-center justify-between">
             <div>
               <h3 className="font-bold">Adnane.ai</h3>
-              <p className="text-xs opacity-90">Assistant de la plateforme SHM</p>
+              <p className="text-xs opacity-90">مساعد منصة SHM</p>
             </div>
             <button
               onClick={() => setIsOpen(false)}
               className="p-1 hover:bg-white/20 rounded transition-colors"
-              aria-label="Fermer Adnane.ai"
+              aria-label="إغلاق Adnane.ai"
             >
               <X size={20} />
             </button>
@@ -105,7 +105,7 @@ export default function AdnaneChatWidget() {
           <div className="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
             {messages.length === 0 && (
               <p className="text-gray-500 text-center">
-                Posez une question sur le fonctionnement de la plateforme ou sur les membres.
+                اطرح سؤالاً حول عمل المنصة أو حول الأعضاء.
               </p>
             )}
             {messages.map((m, i) => (
@@ -124,7 +124,7 @@ export default function AdnaneChatWidget() {
             {loading && (
               <div className="flex items-center gap-2 text-gray-500">
                 <Loader2 size={14} className="animate-spin text-shm-red" />
-                <span>Adnane réfléchit…</span>
+                <span>Adnane يفكر…</span>
               </div>
             )}
             {error && (
@@ -143,7 +143,7 @@ export default function AdnaneChatWidget() {
                   sendMessage();
                 }
               }}
-              placeholder="Votre question… (Entrée pour envoyer)"
+              placeholder="سؤالك… (اضغط مفتاح الإدخال للإرسال)"
               rows={2}
               className="flex-1 resize-none border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
             />
@@ -151,9 +151,9 @@ export default function AdnaneChatWidget() {
               onClick={sendMessage}
               disabled={!input.trim() || loading}
               className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-shm-red to-shm-purple text-white rounded-lg flex items-center justify-center disabled:opacity-40"
-              aria-label="Envoyer"
+              aria-label="إرسال"
             >
-              <Send size={16} />
+              <Send size={16} className="scale-x-[-1]" />
             </button>
           </div>
         </div>

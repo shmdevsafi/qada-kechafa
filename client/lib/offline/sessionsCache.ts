@@ -50,7 +50,7 @@ export async function downloadRelevantSessionsForOffline(): Promise<{
 
     if (!response.ok) {
       const body = await response.json().catch(() => null);
-      return { count: 0, error: body?.error || "Impossible de charger les séances" };
+      return { count: 0, error: body?.error || "تعذّر تحميل الجلسات" };
     }
 
     const body: { sessions: CachedSession[] } = await response.json();
@@ -62,7 +62,7 @@ export async function downloadRelevantSessionsForOffline(): Promise<{
 
     return { count: body.sessions.length, error: null };
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Erreur inconnue";
+    const message = err instanceof Error ? err.message : "خطأ غير معروف";
     return { count: 0, error: message };
   }
 }

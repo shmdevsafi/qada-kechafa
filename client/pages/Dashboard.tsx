@@ -65,7 +65,7 @@ export default function Dashboard() {
           activities.push({
             id: `report-${report.id}`,
             type: 'report',
-            title: `Rapport: ${report.title}`,
+            title: `تقرير: ${report.title}`,
             date: formatDate(report.created_at),
             icon: FileText,
           });
@@ -75,7 +75,7 @@ export default function Dashboard() {
           activities.push({
             id: `session-${session.id}`,
             type: 'session',
-            title: `Séance: ${session.title}`,
+            title: `جلسة: ${session.title}`,
             date: formatDate(session.created_at),
             icon: Calendar,
           });
@@ -85,7 +85,7 @@ export default function Dashboard() {
           activities.push({
             id: `idea-${idea.id}`,
             type: 'idea',
-            title: `Idée: ${idea.title}`,
+            title: `فكرة: ${idea.title}`,
             date: formatDate(idea.submitted_at),
             icon: Lightbulb,
           });
@@ -95,7 +95,7 @@ export default function Dashboard() {
           activities.push({
             id: `member-${member.id}`,
             type: 'member',
-            title: `Nouveau membre: ${member.first_name || ''} ${member.last_name || ''}`,
+            title: `عضو جديد: ${member.first_name || ''} ${member.last_name || ''}`,
             date: formatDate(member.created_at),
             icon: Users,
           });
@@ -108,9 +108,9 @@ export default function Dashboard() {
           return dateB - dateA;
         }).slice(0, 4));
       } catch (error) {
-        const msg = error instanceof Error ? error.message : 'Erreur inconnue';
+        const msg = error instanceof Error ? error.message : 'خطأ غير معروف';
         console.error('Error fetching dashboard data:', msg);
-        if (!silent) setError(`Erreur lors du chargement du tableau de bord: ${msg}`);
+        if (!silent) setError(`حدث خطأ أثناء تحميل لوحة التحكم: ${msg}`);
       } finally {
         if (!silent) setIsLoading(false);
       }
@@ -133,41 +133,41 @@ export default function Dashboard() {
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) {
-      return `Aujourd'hui à ${date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+      return `اليوم في ${date.toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' })}`;
     } else if (diffDays === 1) {
-      return `Hier à ${date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+      return `أمس في ${date.toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' })}`;
     } else if (diffDays < 7) {
-      return `Il y a ${diffDays} jours`;
+      return `منذ ${diffDays} أيام`;
     } else {
-      return date.toLocaleDateString('fr-FR');
+      return date.toLocaleDateString('ar');
     }
   };
 
   const statCards = [
     {
       icon: Users,
-      label: 'Nombre total de membres',
+      label: 'إجمالي عدد الأعضاء',
       value: stats.members,
       color: 'from-blue-500 to-blue-600',
       route: '/members',
     },
     {
       icon: FileText,
-      label: 'Rapports enregistrés',
+      label: 'التقارير المسجلة',
       value: stats.reports,
       color: 'from-orange-500 to-orange-600',
       route: '/reports',
     },
     {
       icon: Calendar,
-      label: 'Séances organisées',
+      label: 'الجلسات المنظمة',
       value: stats.sessions,
       color: 'from-green-500 to-green-600',
       route: '/sessions',
     },
     {
       icon: Lightbulb,
-      label: 'Idées proposées',
+      label: 'الأفكار المقترحة',
       value: stats.ideas,
       color: 'from-yellow-500 to-yellow-600',
       route: '/ideas',
@@ -176,7 +176,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
       
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
@@ -191,15 +191,15 @@ export default function Dashboard() {
 
           {/* Page Title */}
           <div className="mb-8">
-            <h1 className="section-title">Tableau de Bord</h1>
-            <p className="text-gray-600">Bienvenue sur le portail de supervision des chefs SHM</p>
+            <h1 className="section-title">لوحة التحكم</h1>
+            <p className="text-gray-600">مرحبًا بك في بوابة إشراف قادة SHM</p>
           </div>
 
           {/* Loading State */}
           {isLoading && (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red"></div>
-              <p className="ml-2 text-gray-600">Chargement des données...</p>
+              <p className="ms-2 text-gray-600">جارٍ تحميل البيانات...</p>
             </div>
           )}
 
@@ -211,7 +211,7 @@ export default function Dashboard() {
                   <button
                     key={label}
                     onClick={() => navigate(route)}
-                    className="stat-card group hover:scale-105 cursor-pointer text-left transition-transform"
+                    className="stat-card group hover:scale-105 cursor-pointer text-start transition-transform"
                   >
                     <div className={`bg-gradient-to-br ${color} p-4 rounded-lg mb-4 inline-block`}>
                       <Icon className="text-white" size={24} />
@@ -220,7 +220,7 @@ export default function Dashboard() {
                     <p className="text-3xl font-bold text-gray-900">{value}</p>
                     <div className="flex items-center gap-1 mt-2 text-green-600 text-xs">
                       <TrendingUp size={14} />
-                      <span>Mise à jour en temps réel</span>
+                      <span>تحديث مباشر</span>
                     </div>
                   </button>
                 ))}
@@ -234,7 +234,7 @@ export default function Dashboard() {
                   <div className="bg-shm-red/10 p-2 rounded-lg">
                     <TrendingUp className="text-shm-red" size={24} />
                   </div>
-                  Activité Récente
+                  النشاط الأخير
                 </h2>
 
                 {recentActivity.length > 0 ? (
@@ -257,11 +257,11 @@ export default function Dashboard() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-gray-500 text-sm text-center py-8">Aucune activité récente</p>
+                  <p className="text-gray-500 text-sm text-center py-8">لا يوجد نشاط حديث</p>
                 )}
 
                 <button className="w-full mt-4 text-shm-red hover:text-shm-purple font-semibold text-sm py-2 transition-colors">
-                  Voir toute l'activité →
+                  عرض كل النشاط ←
                 </button>
               </div>
             </>

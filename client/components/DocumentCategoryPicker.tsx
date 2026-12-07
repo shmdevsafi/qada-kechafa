@@ -14,17 +14,17 @@ function CategoryLogo({ category }: { category: DocumentCategory }) {
   const className = "h-14 w-14 shrink-0 rounded-full bg-white/80 object-contain p-1";
 
   if (failed) {
-    return <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gray-200 text-xl font-black text-gray-700">{category.nom_fr.charAt(0).toUpperCase()}</span>;
+    return <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gray-200 text-xl font-black text-gray-700">{category.nom_ar.charAt(0).toUpperCase()}</span>;
   }
 
-  return <img src={category.logo_url} alt={category.nom_fr} onError={() => setFailed(true)} className={className} />;
+  return <img src={category.logo_url} alt={category.nom_ar} onError={() => setFailed(true)} className={className} />;
 }
 
 function CategoryCard({ category, onSelect }: { category: DocumentCategory; onSelect: (code: string) => void }) {
   return (
-    <button type="button" onClick={() => onSelect(category.code)} className="shm-card overflow-hidden p-0 text-right transition hover:-translate-y-0.5">
+    <button type="button" onClick={() => onSelect(category.code)} className="shm-card overflow-hidden p-0 text-start transition hover:-translate-y-0.5">
       <div
-        className="flex flex-col items-center gap-3 px-3 py-4 text-center sm:flex-row sm:gap-4 sm:px-5 sm:text-right"
+        className="flex flex-col items-center gap-3 px-3 py-4 text-center sm:flex-row sm:gap-4 sm:px-5 sm:text-start"
         style={{ backgroundColor: category.couleur, color: isDarkColor(category.couleur) ? "#ffffff" : "#1f2937" }}
       >
         <CategoryLogo category={category} />
@@ -32,7 +32,7 @@ function CategoryCard({ category, onSelect }: { category: DocumentCategory; onSe
       </div>
       <div className="flex items-center justify-between gap-2 px-3 py-3 text-xs font-bold text-gray-600 sm:px-5 sm:text-sm">
         <span className="min-w-0 break-words">فئة {category.nom_fr}</span>
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-gray-100 text-gray-700">{category.nom_fr.charAt(0)}</span>
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-gray-100 text-gray-700">{category.nom_ar.charAt(0)}</span>
       </div>
     </button>
   );

@@ -32,7 +32,7 @@ export async function downloadPdf(blob: Blob): Promise<string> {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  return "✓ Fichier téléchargé";
+  return "✓ تم تنزيل الملف";
 }
 
 export async function sharePdf(blob: Blob, title: string): Promise<void> {

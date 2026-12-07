@@ -18,11 +18,11 @@ type MembershipRow = {
 type FilterKey = 'all' | 'both' | 'payment_only' | 'documents_only' | 'none';
 
 const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'Tous' },
-  { key: 'both', label: 'Payé + Papiers' },
-  { key: 'payment_only', label: 'Payé, papiers manquants' },
-  { key: 'documents_only', label: 'Papiers fournis, non payé' },
-  { key: 'none', label: 'Aucun des deux' },
+  { key: 'all', label: 'الكل' },
+  { key: 'both', label: 'مدفوع + وثائق' },
+  { key: 'payment_only', label: 'مدفوع، وثائق ناقصة' },
+  { key: 'documents_only', label: 'وثائق مقدمة، غير مدفوع' },
+  { key: 'none', label: 'لا شيء من الاثنين' },
 ];
 
 function matchesFilter(row: MembershipRow, filter: FilterKey): boolean {
@@ -61,7 +61,7 @@ export default function MembershipList() {
         const result = await apiRequest<{ members: MembershipRow[] }>(`${API_BASE_URL}/api/membership/list`);
         setMembers(result.members);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Erreur lors du chargement');
+        setError(err instanceof Error ? err.message : 'حدث خطأ أثناء التحميل');
       } finally {
         setIsLoading(false);
       }
@@ -87,8 +87,8 @@ export default function MembershipList() {
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="flex-1 container mx-auto px-4 py-8">
           <div className="mb-6">
-            <h1 className="section-title">Adhésion des membres</h1>
-            <p className="text-gray-600">{filteredMembers.length} membre{filteredMembers.length !== 1 ? 's' : ''} affiché{filteredMembers.length !== 1 ? 's' : ''}</p>
+            <h1 className="section-title">عضوية الأعضاء</h1>
+            <p className="text-gray-600">{filteredMembers.length} عضو معروض</p>
           </div>
 
           <div className="mb-6 flex flex-wrap items-center gap-2">
@@ -107,13 +107,13 @@ export default function MembershipList() {
           </div>
 
           <div className="mb-4 relative">
-            <Search className="absolute left-3 top-3 text-gray-400" size={16} />
+            <Search className="absolute start-3 top-3 text-gray-400" size={16} />
             <input
               type="text"
-              placeholder="Rechercher par nom, prénom ou identifiant..."
+              placeholder="ابحث بالاسم العائلي أو الاسم الأول أو المعرّف..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
+              className="w-full ps-9 pe-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
             />
           </div>
 
@@ -126,7 +126,7 @@ export default function MembershipList() {
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red" />
-              <p className="ml-2 text-gray-600">Chargement...</p>
+              <p className="ms-2 text-gray-600">جارٍ التحميل...</p>
             </div>
           ) : (
             <div className="bg-white rounded-lg shadow-md overflow-hidden">
@@ -135,10 +135,10 @@ export default function MembershipList() {
                   <table className="w-full">
                     <thead className="bg-gray-100 border-b border-gray-200">
                       <tr>
-                        <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Nom</th>
-                        <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Prénom</th>
-                        <th className="px-6 py-3 text-center text-sm font-semibold text-gray-900">Payé</th>
-                        <th className="px-6 py-3 text-center text-sm font-semibold text-gray-900">Papiers fournis</th>
+                        <th className="px-6 py-3 text-start text-sm font-semibold text-gray-900">اسم العائلة</th>
+                        <th className="px-6 py-3 text-start text-sm font-semibold text-gray-900">الاسم الأول</th>
+                        <th className="px-6 py-3 text-center text-sm font-semibold text-gray-900">مدفوع</th>
+                        <th className="px-6 py-3 text-center text-sm font-semibold text-gray-900">الوثائق مقدمة</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200">
@@ -155,7 +155,7 @@ export default function MembershipList() {
                 </div>
               ) : (
                 <div className="px-6 py-12 text-center">
-                  <p className="text-gray-500 text-sm">Aucun membre ne correspond à ce filtre ou à cette recherche</p>
+                  <p className="text-gray-500 text-sm">لا يوجد أعضاء يطابقون هذا الفلتر أو هذا البحث</p>
                 </div>
               )}
             </div>

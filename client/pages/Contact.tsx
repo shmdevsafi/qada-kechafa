@@ -14,17 +14,17 @@ interface ContactPerson {
 const contactTeam: ContactPerson[] = [
   {
     name: 'Walid',
-    role: 'Responsable du Projet',
+    role: 'مسؤول المشروع',
     phone: '+212 646 610 766',
     whatsappLink: 'https://wa.me/212646610766',
-    description: 'Direction générale et coordination du projet SHM',
+    description: 'الإدارة العامة وتنسيق مشروع SHM',
   },
   {
     name: 'Adnane',
-    role: 'Développement, Problèmes et Réclamations',
+    role: 'التطوير والمشاكل والشكاوى',
     phone: '+212 675 202 336',
     whatsappLink: 'https://wa.me/212675202336',
-    description: 'Assistance technique, résolution des problèmes et support utilisateur',
+    description: 'المساعدة التقنية وحل المشاكل ودعم المستخدمين',
   },
 ];
 
@@ -38,26 +38,26 @@ export default function Contact() {
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Nous Contacter</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">اتصل بنا</h1>
           <p className="text-xl text-gray-600">
-            Entrez en contact avec notre équipe pour toute question ou assistance
+            تواصل مع فريقنا لأي سؤال أو مساعدة
           </p>
         </div>
 
         {/* Contact Methods */}
         <div className="bg-white rounded-lg shadow-md p-8 mb-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Comment nous joindre?</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">كيف تتواصلون معنا؟</h2>
           <div className="space-y-4 text-gray-700">
             <p>
-              Vous pouvez nous contacter via WhatsApp pour un support rapide et direct. Choisissez
-              le contact approprié selon votre question :
+              يمكنكم التواصل معنا عبر واتساب للحصول على دعم سريع ومباشر. اختاروا جهة الاتصال
+              المناسبة حسب سؤالكم:
             </p>
             <ul className="list-disc list-inside space-y-2 text-gray-600">
               <li>
-                <strong>Responsable du projet:</strong> Coordination générale et questions stratégiques
+                <strong>مسؤول المشروع:</strong> التنسيق العام والأسئلة الاستراتيجية
               </li>
               <li>
-                <strong>Développement:</strong> Problèmes techniques, bugs, suggestions d'amélioration
+                <strong>التطوير:</strong> المشاكل التقنية والأخطاء واقتراحات التحسين
               </li>
             </ul>
           </div>
@@ -65,7 +65,7 @@ export default function Contact() {
 
         {/* Team Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Notre Équipe</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">فريقنا</h2>
           <div className="space-y-4">
             {contactTeam.map((contact, idx) => (
               <div
@@ -106,7 +106,7 @@ export default function Contact() {
                       className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors"
                     >
                       <Phone size={20} />
-                      Appeler
+                      اتصال
                     </a>
                   </div>
                 </div>
@@ -117,24 +117,24 @@ export default function Contact() {
 
         {/* FAQ Section */}
         <div className="bg-white rounded-lg shadow-md p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Questions Fréquentes</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">الأسئلة الشائعة</h2>
           <div className="space-y-6">
             {[
               {
-                q: "Quel est le meilleur moyen de nous contacter?",
-                a: "WhatsApp est le moyen le plus rapide. Vous recevrez une réponse rapide de notre équipe.",
+                q: "ما أفضل طريقة للتواصل معنا؟",
+                a: "واتساب هو الوسيلة الأسرع. ستتلقون ردًا سريعًا من فريقنا.",
               },
               {
-                q: "Quels sont les horaires de disponibilité?",
-                a: "Notre équipe est disponible pendant les heures de bureau. Vous pouvez nous laisser un message et nous répondrons dès que possible.",
+                q: "ما هي أوقات التوفر؟",
+                a: "فريقنا متاح خلال ساعات العمل الرسمية. يمكنكم ترك رسالة وسنرد في أقرب وقت ممكن.",
               },
               {
-                q: "Où puis-je signaler un bug ou un problème?",
-                a: "Contactez Adnane directement via WhatsApp avec une description détaillée du problème.",
+                q: "أين يمكنني الإبلاغ عن خلل أو مشكلة؟",
+                a: "تواصلوا مع Adnane مباشرة عبر واتساب مع وصف مفصل للمشكلة.",
               },
               {
-                q: "Comment puis-je proposer une nouvelle fonctionnalité?",
-                a: "Vous pouvez utiliser la boîte à idées dans le portail ou contacter directement Walid avec votre suggestion.",
+                q: "كيف يمكنني اقتراح ميزة جديدة؟",
+                a: "يمكنكم استخدام صندوق الأفكار في البوابة أو التواصل مباشرة مع Walid باقتراحكم.",
               },
             ].map((item, idx) => (
               <div key={idx}>

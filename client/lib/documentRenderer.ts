@@ -78,7 +78,7 @@ export async function renderPdf(documentData: PrintDocument): Promise<Blob> {
   try {
     await loaded;
     const doc = frame.contentDocument;
-    if (!doc) throw new Error("Impossible de préparer le document.");
+    if (!doc) throw new Error("تعذّر تحضير المستند.");
 
     const canvas = await html2canvas(doc.body, {
       scale: 2,

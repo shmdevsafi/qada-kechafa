@@ -50,7 +50,7 @@ export async function downloadReportsForOffline(): Promise<{
 
     return { count: reports.length, error: null };
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Erreur inconnue";
+    const message = err instanceof Error ? err.message : "خطأ غير معروف";
     return { count: 0, error: message };
   }
 }

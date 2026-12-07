@@ -106,7 +106,7 @@ function MesDocumentsContent() {
                     <div>
                       <p className="font-black text-gray-800">{doc.name}</p>
                       <p className="mt-1 text-xs font-medium text-gray-400">
-                        {TEMPLATE_LABELS[doc.template_type as TemplateId] ?? doc.template_type} · {new Date(doc.created_at).toLocaleDateString("fr-FR")}
+                        {TEMPLATE_LABELS[doc.template_type as TemplateId] ?? doc.template_type} · {new Date(doc.created_at).toLocaleDateString("ar")}
                       </p>
                       {category ? (
                         <p className="mt-2 flex items-center gap-2 text-xs font-bold text-gray-600">
@@ -161,7 +161,7 @@ export default function MesDocuments() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
 
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />

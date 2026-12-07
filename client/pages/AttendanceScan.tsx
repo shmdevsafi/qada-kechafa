@@ -55,7 +55,7 @@ export default function AttendanceScan() {
     const parsed = await parseMemberBadge(raw);
     if (!parsed.valid || !parsed.generatedId) {
       busyRef.current = false;
-      setScanHint("QR code non reconnu : ce n'est pas un badge valide.");
+      setScanHint("رمز QR غير معروف: ليس شارة صالحة.");
       return;
     }
 
@@ -70,7 +70,7 @@ export default function AttendanceScan() {
     if (!member) {
       busyRef.current = false;
       setError(
-        "Ce badge ne correspond à aucun membre dans le cache local. Reconnectez-vous à internet une fois pour mettre à jour la liste des membres.",
+        "هذه الشارة لا تطابق أي عضو في الذاكرة المحلية. اتصل بالإنترنت مرة واحدة لتحديث قائمة الأعضاء.",
       );
       setState('error');
       return;
@@ -107,7 +107,7 @@ export default function AttendanceScan() {
     scanner.start().catch((err) => {
       console.error('Camera error:', err);
       setError(
-        "Impossible d'accéder à la caméra. Vérifiez que l'autorisation caméra est bien accordée à l'application dans les paramètres du téléphone.",
+        "تعذّر الوصول إلى الكاميرا. تحقّق من منح التطبيق إذن الكاميرا من إعدادات الهاتف.",
       );
       setState('error');
     });
@@ -137,11 +137,11 @@ export default function AttendanceScan() {
       setRejectedCount(summary.rejected);
       setLastConfirmed({
         name: `${matchedMember.first_name} ${matchedMember.last_name}`,
-        time: new Date(scannedAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        time: new Date(scannedAt).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }),
       });
       setState('success');
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Impossible d'enregistrer le passage");
+      setError(err instanceof Error ? err.message : "تعذّر تسجيل عملية المسح");
       setState('error');
     }
   };
@@ -166,14 +166,14 @@ export default function AttendanceScan() {
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="flex-1 container mx-auto px-4 py-8 max-w-xl">
           <div className="mb-6">
-            <h1 className="section-title">Scanner la présence</h1>
-            <p className="text-gray-600 text-sm">Scannez le badge personnel du membre. L'heure du scan est enregistrée automatiquement.</p>
+            <h1 className="section-title">تسجيل الحضور بالمسح</h1>
+            <p className="text-gray-600 text-sm">امسح الشارة الشخصية للعضو. يُسجَّل وقت المسح تلقائياً.</p>
           </div>
 
           {!isBadgeVerificationConfigured() && (
             <div className="mb-6 flex gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
               <AlertTriangle size={18} className="shrink-0" />
-              Clé publique des badges absente de ce build : les badges seront refusés.
+              المفتاح العام للشارات غير موجود في هذا الإصدار: سيتم رفض الشارات.
             </div>
           )}
 
@@ -184,7 +184,7 @@ export default function AttendanceScan() {
                 className="w-full flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-4 rounded-lg"
               >
                 <Camera size={20} />
-                Démarrer le scan
+                بدء المسح
               </button>
             )}
 
@@ -205,14 +205,14 @@ export default function AttendanceScan() {
                   }}
                   className="mt-4 w-full text-gray-600 font-medium py-2"
                 >
-                  Annuler
+                  إلغاء
                 </button>
               </div>
             )}
 
             {state === 'confirming' && matchedMember && (
               <div className="text-center">
-                <p className="text-sm text-gray-500 mb-3">Voici la personne devant vous :</p>
+                <p className="text-sm text-gray-500 mb-3">هذا الشخص أمامك:</p>
                 <div className="bg-gray-50 rounded-xl border border-gray-200 p-6 mb-5">
                   <h2 className="text-2xl font-bold text-gray-900">
                     {matchedMember.first_name} {matchedMember.last_name}
@@ -223,13 +223,13 @@ export default function AttendanceScan() {
                   {genderLabel && <p className="text-gray-500 text-sm mt-2">{genderLabel}</p>}
                   {scannedAt && (
                     <p className="text-gray-500 text-sm mt-2">
-                      Scanné à {new Date(scannedAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+                      تم المسح في {new Date(scannedAt).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' })}
                     </p>
                   )}
                 </div>
                 {recentlyScanned && (
                   <p className="mb-4 text-xs text-amber-600">
-                    Ce membre a déjà été scanné il y a moins de 2 minutes.
+                    تم مسح هذا العضو منذ أقل من دقيقتين.
                   </p>
                 )}
                 <div className="flex gap-3">
@@ -238,7 +238,7 @@ export default function AttendanceScan() {
                     className="flex-1 flex items-center justify-center gap-2 border-2 border-gray-300 text-gray-700 font-semibold py-3 rounded-lg"
                   >
                     <XCircle size={18} />
-                    Ce n'est pas la bonne personne
+                    ليس هو الشخص المقصود
                   </button>
                   <button
                     onClick={handleValidate}
@@ -246,7 +246,7 @@ export default function AttendanceScan() {
                     className="flex-1 flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <CheckCircle2 size={18} />
-                    Confirmer la présence
+                    تأكيد الحضور
                   </button>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export default function AttendanceScan() {
             {state === 'saving' && (
               <div className="flex flex-col items-center py-8 gap-3 text-gray-600">
                 <Loader2 className="animate-spin" size={28} />
-                Enregistrement en cours...
+                جارٍ التسجيل...
               </div>
             )}
 
@@ -263,24 +263,24 @@ export default function AttendanceScan() {
               <div className="text-center py-6">
                 <CheckCircle2 className="mx-auto text-emerald-500 mb-3" size={48} />
                 <p className="font-semibold text-gray-900">
-                  Présence enregistrée pour {lastConfirmed.name} à {lastConfirmed.time}
+                  تم تسجيل الحضور لـ {lastConfirmed.name} في {lastConfirmed.time}
                 </p>
                 {wasQueuedOnly && (
                   <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-amber-600">
                     <WifiOff size={14} />
-                    Pas de connexion — sera envoyé automatiquement dès que possible.
+                    لا يوجد اتصال — سيُرسل تلقائياً فور توفّر الشبكة.
                   </p>
                 )}
                 {rejectedCount > 0 && (
                   <p className="mt-2 text-xs text-red-600">
-                    {rejectedCount} passage(s) refusé(s) par le serveur (badge ou membre inconnu).
+                    {rejectedCount} عملية مسح مرفوضة من الخادم (شارة أو عضو غير معروف).
                   </p>
                 )}
                 <button
                   onClick={startScanning}
                   className="mt-5 w-full bg-shm-red text-white font-semibold py-3 rounded-lg"
                 >
-                  Scanner un autre membre
+                  مسح عضو آخر
                 </button>
               </div>
             )}
@@ -290,7 +290,7 @@ export default function AttendanceScan() {
                 <XCircle className="mx-auto text-red-500 mb-3" size={40} />
                 <p className="text-red-600 text-sm mb-5">{error}</p>
                 <button onClick={startScanning} className="w-full bg-shm-red text-white font-semibold py-3 rounded-lg">
-                  Réessayer
+                  إعادة المحاولة
                 </button>
               </div>
             )}

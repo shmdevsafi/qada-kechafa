@@ -81,31 +81,31 @@ export default function PendingRegistrations() {
     try {
       const res = await fetch(`${API_BASE_URL}/api/pending-registrations`, { headers: await authHeaders() });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Erreur de chargement");
+      if (!res.ok) throw new Error(json.error || "خطأ أثناء التحميل");
       setRequests(json.data || []);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Erreur de chargement");
+      setError(e instanceof Error ? e.message : "خطأ أثناء التحميل");
     } finally {
       setLoading(false);
     }
   }
 
   async function handleReject(id: string) {
-    if (!confirm("Refuser cette demande ?")) return;
+    if (!confirm("هل تريد رفض هذا الطلب؟")) return;
     setProcessingId(id);
     try {
       const res = await fetch(`${API_BASE_URL}/api/pending-registrations/${id}/reject`, {
         method: "POST",
         headers: await authHeaders(),
       });
-      if (!res.ok) throw new Error((await res.json()).error || "Erreur");
+      if (!res.ok) throw new Error((await res.json()).error || "خطأ");
       setRequests((prev) => prev.filter((r) => r.id !== id));
       toast({
-        title: "Demande refusée",
-        description: "La demande d'inscription a été refusée avec succès.",
+        title: "تم رفض الطلب",
+        description: "تم رفض طلب التسجيل بنجاح.",
       });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Erreur lors du refus");
+      setError(e instanceof Error ? e.message : "حدث خطأ أثناء الرفض");
     } finally {
       setProcessingId(null);
     }
@@ -122,7 +122,7 @@ export default function PendingRegistrations() {
         body: JSON.stringify({ generated_id: req.generated_id }),
       });
       const tokenJson = await tokenRes.json();
-      if (!tokenRes.ok) throw new Error(tokenJson.error || "Génération du badge impossible");
+      if (!tokenRes.ok) throw new Error(tokenJson.error || "تعذّر إنشاء الشارة");
       const token: string = tokenJson.token;
       const qrDataUrl = await QRCode.toDataURL(token, { width: 920, margin: 1 });
 
@@ -132,7 +132,7 @@ export default function PendingRegistrations() {
         setRenderTarget({ req, qrDataUrl });
       });
 
-      if (!cardRef.current || !sheetRef.current) throw new Error("Rendu des documents impossible");
+      if (!cardRef.current || !sheetRef.current) throw new Error("تعذّر عرض المستندات");
 
       const [cardBase64, sheetBase64] = await Promise.all([
         canvasToPdfBase64(cardRef.current, 170.1, 92.5),
@@ -151,7 +151,7 @@ export default function PendingRegistrations() {
         body: JSON.stringify({ cardPdf: cardBase64, sheetPdf: sheetBase64 }),
       });
       const docsJson = await docsRes.json();
-      if (!docsRes.ok) throw new Error(docsJson.error || "Échec de l'upload des documents");
+      if (!docsRes.ok) throw new Error(docsJson.error || "فشل رفع المستندات");
 
       // 3) Transfert vers users uniquement une fois les documents prêts.
       const acceptRes = await fetch(`${API_BASE_URL}/api/pending-registrations/${req.id}/accept`, {
@@ -159,7 +159,7 @@ export default function PendingRegistrations() {
         headers: await authHeaders(),
       });
       const acceptJson = await acceptRes.json();
-      if (!acceptRes.ok) throw new Error(acceptJson.error || "Échec de l'acceptation");
+      if (!acceptRes.ok) throw new Error(acceptJson.error || "فشل القبول");
 
       // 4) Envoyer l'email avec QR intégré + liens signés.
       const sendRes = await fetch(`${API_BASE_URL}/api/members/send-documents`, {
@@ -180,16 +180,16 @@ export default function PendingRegistrations() {
         // Le membre est déjà transféré vers "users" à ce stade : ne pas
         // bloquer dessus, juste prévenir le chef que l'envoi a échoué.
         console.error("Échec envoi documents:", await sendRes.json().catch(() => null));
-        setError(`${req.first_name} ${req.last_name} authentifié, mais l'envoi des documents par e-mail a échoué. Réessayez depuis la fiche membre.`);
+        setError(`تمت مصادقة ${req.first_name} ${req.last_name}، لكن فشل إرسال المستندات بالبريد الإلكتروني. أعد المحاولة من بطاقة العضو.`);
       }
 
       setRequests((prev) => prev.filter((r) => r.id !== req.id));
       toast({
-        title: "Membre accepté",
-        description: `${req.first_name} ${req.last_name} a été accepté, ses badges et documents ont été générés et envoyés.`,
+        title: "تم قبول العضو",
+        description: `تم قبول ${req.first_name} ${req.last_name}، وأُنشئت شاراته ومستنداته وأُرسلت.`,
       });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Erreur lors de l'authentification du membre");
+      setError(e instanceof Error ? e.message : "حدث خطأ أثناء اعتماد العضو");
       setRenderTarget(null);
     } finally {
       setProcessingId(null);
@@ -230,23 +230,23 @@ export default function PendingRegistrations() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
 
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
         <main className="flex-1 container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-1">Demandes d'inscription en attente</h1>
+      <h1 className="text-2xl font-bold mb-1">طلبات التسجيل المعلّقة</h1>
       <p className="text-gray-500 mb-6">
-        Vérifiez les informations avant d'authentifier un membre : la carte, la fiche et le QR lui seront envoyés automatiquement.
+        تحقّق من المعلومات قبل اعتماد أي عضو: ستُرسل إليه البطاقة والملف ورمز QR تلقائياً.
       </p>
 
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{error}</div>}
 
       {loading ? (
-        <p className="text-gray-500">Chargement…</p>
+        <p className="text-gray-500">جارٍ التحميل…</p>
       ) : requests.length === 0 ? (
-        <p className="text-gray-500">Aucune demande en attente.</p>
+        <p className="text-gray-500">لا توجد طلبات معلّقة.</p>
       ) : (
         <div className="space-y-4">
           {requests.map((req) => (
@@ -257,10 +257,10 @@ export default function PendingRegistrations() {
                 <p className="text-sm text-gray-500">{req.email}</p>
                 {req.guardian_first_name && (
                   <p className="text-sm text-gray-500 mt-1">
-                    Tuteur : {req.guardian_first_name} {req.guardian_last_name} ({req.guardian_relationship})
+                    الوصي : {req.guardian_first_name} {req.guardian_last_name} ({req.guardian_relationship})
                   </p>
                 )}
-                {req.additional_info && <p className="text-sm text-amber-700 mt-1">Infos : {req.additional_info}</p>}
+                {req.additional_info && <p className="text-sm text-amber-700 mt-1">معلومات : {req.additional_info}</p>}
               </div>
               <div className="flex gap-2 shrink-0">
                 <button
@@ -268,14 +268,14 @@ export default function PendingRegistrations() {
                   disabled={processingId === req.id}
                   className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium disabled:opacity-50"
                 >
-                  {processingId === req.id ? "Authentification…" : "Authentifier"}
+                  {processingId === req.id ? "جارٍ الاعتماد…" : "اعتماد"}
                 </button>
                 <button
                   onClick={() => handleReject(req.id)}
                   disabled={processingId === req.id}
                   className="px-4 py-2 bg-red-50 text-red-700 border border-red-200 rounded-lg text-sm font-medium disabled:opacity-50"
                 >
-                  Refuser
+                  رفض
                 </button>
               </div>
             </div>

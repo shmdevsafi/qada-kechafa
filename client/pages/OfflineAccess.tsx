@@ -27,7 +27,7 @@ export default function OfflineAccess() {
     setError('');
 
     if (!(await unlockFieldAccess(key))) {
-      setError('Clé incorrecte');
+      setError('المفتاح غير صحيح');
       return;
     }
 
@@ -50,25 +50,25 @@ export default function OfflineAccess() {
             </div>
           </div>
           <h1 className="text-xl font-bold text-center text-gray-900 mb-2">
-            Accès terrain hors ligne
+            الوصول الميداني بدون اتصال
           </h1>
           <p className="text-center text-sm text-gray-600 mb-6">
-            Entrez la clé d'équipe pour accéder aux membres et au scan de présence sans compte individuel.
+            أدخل مفتاح الفريق للوصول إلى الأعضاء وماسح الحضور دون الحاجة إلى حساب فردي.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="field-key" className="block text-sm font-medium text-gray-700 mb-1">
-                Clé d'équipe
+                مفتاح الفريق
               </label>
               <div className="relative">
-                <KeyRound className="absolute left-3 top-3 text-gray-400" size={20} />
+                <KeyRound className="absolute start-3 top-3 text-gray-400" size={20} />
                 <input
                   id="field-key"
                   type="text"
                   value={key}
                   onChange={(event) => setKey(event.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
+                  className="w-full ps-10 pe-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
                   required
                   autoFocus
                 />
@@ -86,24 +86,22 @@ export default function OfflineAccess() {
               type="submit"
               className="w-full bg-gradient-to-r from-shm-red to-shm-purple text-white font-semibold py-2 px-4 rounded-lg hover:shadow-lg transition-all duration-200"
             >
-              Accéder
+              دخول
             </button>
           </form>
 
           <div className="mt-6 flex items-start gap-2 rounded-lg bg-blue-50 border border-blue-200 p-3">
             <ShieldCheck className="text-blue-600 flex-shrink-0 mt-0.5" size={16} />
             <p className="text-xs text-blue-800">
-              Ce mode donne accès aux membres et à la présence pour toute l'équipe, sans identifier
-              individuellement qui a effectué chaque action. Pour un accès personnel et un suivi
-              individuel, utilisez plutôt votre compte chef.
+              يتيح هذا الوضع الوصول إلى الأعضاء والحضور لكامل الفريق دون تحديد الشخص الذي نفّذ كل إجراء بعينه. للوصول الشخصي والمتابعة الفردية، استخدم حساب القائد الخاص بك.
             </p>
           </div>
 
           <div className="mt-6 pt-4 border-t border-gray-200 text-center">
             <p className="text-gray-600 text-sm">
-              Vous avez un compte ?{' '}
+              لديك حساب؟{' '}
               <Link to="/login" className="font-semibold text-shm-red hover:text-shm-purple transition-colors">
-                Se connecter
+                تسجيل الدخول
               </Link>
             </p>
           </div>

@@ -26,7 +26,7 @@ export default function MembershipManage() {
       const cached = await getCachedMembers();
       setMembers(cached);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur lors du chargement');
+      setError(err instanceof Error ? err.message : 'حدث خطأ أثناء التحميل');
     } finally {
       setIsLoading(false);
     }
@@ -54,18 +54,18 @@ export default function MembershipManage() {
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="flex-1 container mx-auto px-4 py-8">
           <div className="mb-6">
-            <h1 className="section-title">Gestion de l'adhésion</h1>
-            <p className="text-gray-600">Recherchez un membre pour modifier son statut de paiement et de papiers.</p>
+            <h1 className="section-title">إدارة العضوية</h1>
+            <p className="text-gray-600">ابحث عن عضو لتعديل حالة الدفع والوثائق الخاصة به.</p>
           </div>
 
           <div className="mb-6 relative max-w-lg">
-            <Search className="absolute left-3 top-3 text-gray-400" size={20} />
+            <Search className="absolute start-3 top-3 text-gray-400" size={20} />
             <input
               type="text"
-              placeholder="Rechercher par nom, prénom ou ID..."
+              placeholder="ابحث بالاسم العائلي أو الاسم الأول أو المعرّف..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
+              className="w-full ps-10 pe-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
             />
           </div>
 
@@ -78,13 +78,13 @@ export default function MembershipManage() {
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red" />
-              <p className="ml-2 text-gray-600">Chargement...</p>
+              <p className="ms-2 text-gray-600">جارٍ التحميل...</p>
             </div>
           ) : filteredMembers.length === 0 ? (
             <p className="text-gray-500 text-sm">
               {members.length === 0
-                ? 'Aucun membre en cache pour le moment.'
-                : 'Aucun membre ne correspond à cette recherche.'}
+                ? 'لا يوجد أعضاء في الذاكرة المحلية حاليًا.'
+                : 'لا يوجد أعضاء يطابقون هذا البحث.'}
             </p>
           ) : (
             <div className="bg-white rounded-lg shadow-md divide-y divide-gray-100">
@@ -92,7 +92,7 @@ export default function MembershipManage() {
                 <button
                   key={member.id}
                   onClick={() => setSelected(member)}
-                  className="w-full flex items-center justify-between px-6 py-4 hover:bg-gray-50 text-left"
+                  className="w-full flex items-center justify-between px-6 py-4 hover:bg-gray-50 text-start"
                 >
                   <div>
                     <p className="font-semibold text-gray-900">
@@ -101,9 +101,9 @@ export default function MembershipManage() {
                     <p className="text-xs text-gray-400">{member.generated_id}</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs font-semibold">
-                    <span className={member.payment_completed ? 'text-emerald-600' : 'text-gray-300'}>Payé</span>
+                    <span className={member.payment_completed ? 'text-emerald-600' : 'text-gray-300'}>مدفوع</span>
                     <span className="text-gray-300">·</span>
-                    <span className={member.documents_completed ? 'text-emerald-600' : 'text-gray-300'}>Papiers</span>
+                    <span className={member.documents_completed ? 'text-emerald-600' : 'text-gray-300'}>الوثائق</span>
                   </div>
                 </button>
               ))}
@@ -160,7 +160,7 @@ function MembershipEditModal({
 
       onSaved();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Impossible d'enregistrer");
+      setError(err instanceof Error ? err.message : 'تعذر الحفظ');
       setSaving(false);
     }
   };
@@ -188,7 +188,7 @@ function MembershipEditModal({
               onChange={(e) => setPaymentCompleted(e.target.checked)}
               className="w-5 h-5 accent-shm-red"
             />
-            <span className="font-medium text-gray-800">A payé sa cotisation</span>
+            <span className="font-medium text-gray-800">دفع الاشتراك</span>
           </label>
 
           <label className="flex items-center gap-3 p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50">
@@ -198,7 +198,7 @@ function MembershipEditModal({
               onChange={(e) => setDocumentsCompleted(e.target.checked)}
               className="w-5 h-5 accent-shm-red"
             />
-            <span className="font-medium text-gray-800">A fourni ses papiers</span>
+            <span className="font-medium text-gray-800">قدّم وثائقه</span>
           </label>
         </div>
 
@@ -207,7 +207,7 @@ function MembershipEditModal({
         {wasQueuedOnly && !error && (
           <p className="mb-4 flex items-center gap-1.5 text-xs text-amber-600">
             <WifiOff size={14} />
-            Pas de connexion — sera envoyé automatiquement dès que possible.
+            لا يوجد اتصال — سيتم الإرسال تلقائيًا فور توفر الاتصال.
           </p>
         )}
 
@@ -217,7 +217,7 @@ function MembershipEditModal({
           className="w-full flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-50"
         >
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-          {saving ? 'Enregistrement...' : 'Enregistrer'}
+          {saving ? 'جارٍ الحفظ...' : 'حفظ'}
         </button>
       </div>
     </div>

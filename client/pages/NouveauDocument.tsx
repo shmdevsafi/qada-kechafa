@@ -135,7 +135,7 @@ function DocumentGeneratorContent() {
       ) : !template ? (
         <div className="grid gap-5 sm:grid-cols-2">
           {templates.map((item) => (
-            <button key={item.id} onClick={() => chooseTemplate(item.id)} className="shm-card group text-right hover:-translate-y-1">
+            <button key={item.id} onClick={() => chooseTemplate(item.id)} className="shm-card group text-start hover:-translate-y-1">
               <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl shm-gradient text-2xl text-white">{item.icon}</span>
               <span className="block text-xl font-black text-gray-800">{item.label}</span>
               <span className="mt-2 block text-sm font-medium text-gray-500">{item.description}</span>
@@ -351,7 +351,7 @@ export default function NouveauDocument() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
 
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />

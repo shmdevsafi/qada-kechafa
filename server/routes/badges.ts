@@ -17,10 +17,10 @@ const issueSchema = z.object({
  */
 router.post("/token", requireAuth, async (req, res) => {
   const parsed = issueSchema.safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "Identifiant de membre invalide" });
+  if (!parsed.success) return res.status(400).json({ error: "معرّف العضو غير صالح" });
 
   const key = process.env.BADGE_ENCRYPTION_KEY;
-  if (!key) return res.status(500).json({ error: "Chiffrement des badges non configuré sur le serveur" });
+  if (!key) return res.status(500).json({ error: "تشفير الشارات غير مُهيّأ على الخادم" });
 
   const generatedId = parsed.data.generated_id;
   try {
@@ -42,12 +42,12 @@ router.post("/token", requireAuth, async (req, res) => {
       if (memberError) throw memberError;
       known = Boolean(member);
     }
-    if (!known) return res.status(404).json({ error: "Membre introuvable" });
+    if (!known) return res.status(404).json({ error: "العضو غير موجود" });
 
     return res.json({ token: await encryptBadgeToken(generatedId, key) });
   } catch (error) {
     console.error("Badge token error:", error);
-    return res.status(500).json({ error: "Impossible de générer le badge" });
+    return res.status(500).json({ error: "تعذّر إنشاء الشارة" });
   }
 });
 

@@ -11,13 +11,13 @@ interface Contact {
 const contacts: Contact[] = [
   {
     name: 'Walid',
-    role: 'Responsable du projet',
+    role: 'مسؤول المشروع',
     phone: '+212 646 610 766',
     whatsappLink: 'https://wa.me/212646610766',
   },
   {
     name: 'Adnane',
-    role: 'Développement, problèmes et réclamations',
+    role: 'التطوير والمشاكل والشكاوى',
     phone: '+212 675 202 336',
     whatsappLink: 'https://wa.me/212675202336',
   },
@@ -32,9 +32,9 @@ export default function ContactWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 left-6 bg-gradient-to-r from-green-400 to-green-600 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-shadow z-40"
-          aria-label="Ouvrir les contacts"
-          title="Nous contacter"
+          className="fixed bottom-6 start-6 bg-gradient-to-r from-green-400 to-green-600 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-shadow z-40"
+          aria-label="فتح جهات الاتصال"
+          title="اتصل بنا"
         >
           <Phone size={24} />
         </button>
@@ -42,12 +42,12 @@ export default function ContactWidget() {
 
       {/* Contact Window */}
       {isOpen && (
-        <div className="fixed bottom-6 left-6 w-96 max-h-96 bg-white rounded-lg shadow-2xl flex flex-col z-50 animate-fade-in">
+        <div className="fixed bottom-6 start-6 w-96 max-h-96 bg-white rounded-lg shadow-2xl flex flex-col z-50 animate-fade-in">
           {/* Header */}
           <div className="bg-gradient-to-r from-green-400 to-green-600 text-white p-4 rounded-t-lg flex items-center justify-between">
             <div>
-              <h3 className="font-bold">Nous Contacter</h3>
-              <p className="text-xs opacity-90">Équipe SHM</p>
+              <h3 className="font-bold">اتصل بنا</h3>
+              <p className="text-xs opacity-90">فريق SHM</p>
             </div>
             <button
               onClick={() => setIsOpen(false)}
@@ -79,7 +79,7 @@ export default function ContactWidget() {
                       {contact.phone}
                     </p>
                   </div>
-                  <div className="ml-4 flex-shrink-0">
+                  <div className="ms-4 flex-shrink-0">
                     <MessageCircle className="text-green-600" size={24} />
                   </div>
                 </div>
@@ -90,7 +90,7 @@ export default function ContactWidget() {
           {/* Info Footer */}
           <div className="border-t border-gray-200 bg-gray-50 p-3 rounded-b-lg text-center">
             <p className="text-xs text-gray-600">
-              Cliquez sur un contact pour ouvrir WhatsApp
+              انقر على جهة اتصال لفتح واتساب
             </p>
           </div>
         </div>

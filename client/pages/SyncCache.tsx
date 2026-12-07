@@ -93,7 +93,7 @@ export default function SyncCache() {
   };
 
   const formatSyncDate = (date: Date | null) =>
-    date ? date.toLocaleString('fr-FR') : 'Jamais synchronisé';
+    date ? date.toLocaleString('ar') : 'لم تتم المزامنة أبداً';
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
@@ -103,14 +103,14 @@ export default function SyncCache() {
         <main className="flex-1 container mx-auto px-4 py-8 max-w-2xl">
           <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
             <div>
-              <h1 className="section-title">Espace de stockage</h1>
+              <h1 className="section-title">مساحة التخزين</h1>
               <span
                 className={`inline-flex items-center gap-1.5 mt-1 rounded-full px-3 py-1 text-xs font-bold ${
                   isOnline ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
                 }`}
               >
                 <span className={`h-2 w-2 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-amber-500'}`} />
-                {isOnline ? 'Connecté' : 'Hors ligne'}
+                {isOnline ? 'متصل' : 'بدون اتصال'}
               </span>
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -120,16 +120,16 @@ export default function SyncCache() {
                 className="flex items-center gap-2 border border-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg hover:bg-gray-50"
               >
                 <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
-                Actualiser
+                تحديث
               </button>
               <button
                 onClick={handleDownloadNow}
                 disabled={downloading || !isOnline}
-                title={!isOnline ? 'Connexion requise pour télécharger' : undefined}
+                title={!isOnline ? 'يلزم الاتصال للتحميل' : undefined}
                 className="flex items-center gap-2 bg-shm-red text-white font-semibold px-4 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed hover:bg-shm-red/90"
               >
                 <UploadCloud size={16} className={downloading ? 'animate-pulse' : ''} />
-                {downloading ? 'Téléchargement...' : 'Télécharger tout'}
+                {downloading ? 'جارٍ التحميل...' : 'تحميل الكل'}
               </button>
             </div>
           </div>
@@ -142,26 +142,26 @@ export default function SyncCache() {
 
           {/* Cache membres, séances, rapports */}
           <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-4">
-            <h2 className="font-bold text-gray-900 mb-4">Données disponibles hors ligne</h2>
+            <h2 className="font-bold text-gray-900 mb-4">البيانات المتاحة بدون اتصال</h2>
             <div className="space-y-3">
               {[
                 {
-                  label: 'Membres',
+                  label: 'الأعضاء',
                   count: memberCount,
                   syncedAt: membersSyncedAt,
-                  unit: 'membre',
+                  unit: { one: 'عضو', many: 'أعضاء' },
                 },
                 {
-                  label: 'Séances',
+                  label: 'الجلسات',
                   count: sessionCount,
                   syncedAt: sessionsSyncedAt,
-                  unit: 'séance',
+                  unit: { one: 'جلسة', many: 'جلسات' },
                 },
                 {
-                  label: 'Rapports',
+                  label: 'التقارير',
                   count: reportCount,
                   syncedAt: reportsSyncedAt,
-                  unit: 'rapport',
+                  unit: { one: 'تقرير', many: 'تقارير' },
                 },
               ].map(({ label, count, syncedAt, unit }) => (
                 <div key={label} className="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
@@ -170,12 +170,12 @@ export default function SyncCache() {
                     <div>
                       <p className="font-medium text-gray-900 text-sm">{label}</p>
                       <p className="text-xs text-gray-500">
-                        Dernière sync : {formatSyncDate(syncedAt)}
+                        آخر مزامنة: {formatSyncDate(syncedAt)}
                       </p>
                     </div>
                   </div>
                   <span className={`text-sm font-bold ${count > 0 ? 'text-emerald-600' : 'text-gray-400'}`}>
-                    {count} {unit}{count > 1 ? 's' : ''}
+                    {count} {count === 1 ? unit.one : unit.many}
                   </span>
                 </div>
               ))}
@@ -186,11 +186,11 @@ export default function SyncCache() {
           <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="font-bold text-gray-900">Présences en attente d'envoi</h2>
+                <h2 className="font-bold text-gray-900">الحضور بانتظار الإرسال</h2>
                 <p className="text-sm text-gray-500">
                   {queueLength === 0
-                    ? 'Tout est synchronisé.'
-                    : `${queueLength} présence${queueLength > 1 ? 's' : ''} enregistrée${queueLength > 1 ? 's' : ''} localement.`}
+                    ? 'كل شيء متزامن.'
+                    : `${queueLength} سجل حضور محفوظ محلياً.`}
                 </p>
               </div>
               {queueLength === 0 ? (
@@ -203,7 +203,7 @@ export default function SyncCache() {
             {!isOnline && queueLength > 0 && (
               <p className="flex items-center gap-1.5 text-xs text-amber-600 mb-4">
                 <WifiOff size={14} />
-                Pas de connexion — l'envoi se fera automatiquement dès le retour du réseau.
+                لا يوجد اتصال — سيتم الإرسال تلقائياً عند عودة الشبكة.
               </p>
             )}
 
@@ -213,17 +213,17 @@ export default function SyncCache() {
               className="w-full flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed hover:bg-shm-red/90"
             >
               <UploadCloud size={18} className={syncing ? 'animate-pulse' : ''} />
-              {syncing ? 'Envoi en cours...' : 'Synchroniser maintenant'}
+              {syncing ? 'جارٍ الإرسال...' : 'مزامنة الآن'}
             </button>
 
             {lastResult && (
               <div className="mt-4 text-xs text-gray-500 flex flex-wrap gap-x-4 gap-y-1">
-                <span>Envoyées : {lastResult.accepted}</span>
-                <span>Déjà connues : {lastResult.duplicates}</span>
-                <span>Remplacées : {lastResult.superseded}</span>
-                <span>En erreur : {lastResult.errors}</span>
+                <span>المرسلة: {lastResult.accepted}</span>
+                <span>المكررة: {lastResult.duplicates}</span>
+                <span>المستبدلة: {lastResult.superseded}</span>
+                <span>الأخطاء: {lastResult.errors}</span>
                 {lastResult.networkFailure && (
-                  <span className="text-amber-600">Aucune connexion au moment de l'envoi</span>
+                  <span className="text-amber-600">لا يوجد اتصال وقت الإرسال</span>
                 )}
               </div>
             )}

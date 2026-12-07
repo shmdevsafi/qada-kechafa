@@ -18,15 +18,15 @@ interface DocumentAction {
 
 // ---------------------------------------------------------------- tables disponibles
 const TABLE_LABELS: Record<string, string> = {
-  member_profiles: "Membres",
-  user_chefs: "Chefs",
-  patrols: "Patrouilles",
-  roles: "Rôles",
-  sessions: "Séances",
-  reports: "Rapports",
-  daily_camp_reports: "Rapports de camp",
-  ideas: "Idées",
-  documents: "Documents",
+  member_profiles: "الأعضاء",
+  user_chefs: "القادة",
+  patrols: "الدوريات",
+  roles: "الأدوار",
+  sessions: "الجلسات",
+  reports: "التقارير",
+  daily_camp_reports: "تقارير المخيم",
+  ideas: "الأفكار",
+  documents: "المستندات",
 };
 
 // ---------------------------------------------------------------- extraction du bloc JSON IA
@@ -62,7 +62,7 @@ function loadSHMRapports(): Promise<void> {
     const s = document.createElement("script");
     s.src = "/shm-rapports.js";
     s.onload = () => { shmRapportsLoaded = true; resolve(); };
-    s.onerror = () => reject(new Error("Impossible de charger le moteur de rapports."));
+    s.onerror = () => reject(new Error("تعذّر تحميل محرك التقارير."));
     document.head.appendChild(s);
   });
 }
@@ -111,7 +111,7 @@ export default function Adnane() {
     // Message de bienvenue
     setMessages([{
       role: "assistant",
-      content: `مرحباً! أنا **Adnane.ai**، مساعدك الذكي.\n\nBonjour ! Je suis **Adnane.ai**, votre assistant intelligent SHM Al Amal.\n\nJe suis là pour vous **aider**, vous **assister** et **faciliter** votre travail.\n\nDites-moi ce dont vous avez besoin — analyse de données, bilan de séquence, fiche technique de séance, liste de patrouille…`,
+      content: `مرحباً! أنا **Adnane.ai**، مساعدك الذكي لمنصة SHM Al Amal.\n\nأنا هنا **لمساعدتك** و**دعمك** و**تسهيل** عملك.\n\nأخبرني بما تحتاجه — تحليل البيانات، حصيلة السلسلة، البطاقة التقنية للجلسة، قائمة الدورية…`,
       ts: Date.now(),
     }]);
   }, []);
@@ -153,7 +153,7 @@ export default function Adnane() {
       const data = await res.json() as { reply: string };
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply, ts: Date.now() }]);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Erreur inconnue.";
+      const msg = e instanceof Error ? e.message : "خطأ غير معروف.";
       setError(msg);
     } finally {
       setLoading(false);
@@ -192,14 +192,14 @@ export default function Adnane() {
                 : "bg-white border border-gray-100 shadow-sm text-gray-800 rounded-tl-none"
             }`}
           >
-            {displayText || <span className="opacity-50 italic">(réponse vide)</span>}
+            {displayText || <span className="opacity-50 italic">(رد فارغ)</span>}
           </div>
           {docAction && (
             <button
               onClick={() => printDocument(docAction).catch((e) => setError(String(e)))}
               className="flex items-center gap-2 px-3 py-2 bg-shm-red text-white rounded-lg text-xs hover:bg-red-700 transition-colors"
             >
-              <FileText size={14} /> Générer et imprimer le document
+              <FileText size={14} /> إنشاء الوثيقة وطباعتها
             </button>
           )}
         </div>
@@ -222,15 +222,15 @@ export default function Adnane() {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900">Adnane.ai</h1>
-                <p className="text-xs text-gray-500">Assistant intelligent SHM Al Amal</p>
+                <p className="text-xs text-gray-500">المساعد الذكي SHM Al Amal</p>
               </div>
             </div>
             <button
               onClick={clearConversation}
-              title="Effacer la conversation"
+              title="مسح المحادثة"
               className="flex items-center gap-1 px-3 py-1.5 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
             >
-              <Trash2 size={14} /> Effacer
+              <Trash2 size={14} /> مسح
             </button>
           </div>
 
@@ -240,12 +240,12 @@ export default function Adnane() {
               onClick={() => setShowContext((v) => !v)}
               className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
             >
-              <span>Données à analyser {selectedTables.length > 0 && <span className="ml-1 text-shm-red">({selectedTables.length} sélectionnée{selectedTables.length > 1 ? "s" : ""})</span>}</span>
+              <span>البيانات المراد تحليلها {selectedTables.length > 0 && <span className="ms-1 text-shm-red">({selectedTables.length} محدد)</span>}</span>
               {showContext ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
             {showContext && (
               <div className="px-4 pb-4 space-y-3 border-t border-gray-100">
-                <p className="text-xs text-gray-500 pt-2">Sélectionnez les données à inclure dans votre question. Laissez vide pour une conversation générale.</p>
+                <p className="text-xs text-gray-500 pt-2">اختر البيانات التي تريد تضمينها في سؤالك. اتركها فارغة لمحادثة عامة.</p>
                 <div className="flex flex-wrap gap-2">
                   {availableTables.map((t) => (
                     <button
@@ -264,12 +264,12 @@ export default function Adnane() {
                 {selectedTables.length > 0 && (
                   <div className="flex gap-3 items-center">
                     <div className="flex flex-col gap-1 flex-1">
-                      <label className="text-xs text-gray-500">Du</label>
+                      <label className="text-xs text-gray-500">من</label>
                       <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)}
                         className="border border-gray-200 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20" />
                     </div>
                     <div className="flex flex-col gap-1 flex-1">
-                      <label className="text-xs text-gray-500">Au</label>
+                      <label className="text-xs text-gray-500">إلى</label>
                       <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)}
                         className="border border-gray-200 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20" />
                     </div>
@@ -290,7 +290,7 @@ export default function Adnane() {
                   </div>
                   <div className="bg-white border border-gray-100 shadow-sm rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-2">
                     <Loader2 size={14} className="animate-spin text-shm-red" />
-                    <span className="text-sm text-gray-500">Adnane réfléchit…</span>
+                    <span className="text-sm text-gray-500">Adnane يفكر…</span>
                   </div>
                 </div>
               )}
@@ -308,7 +308,7 @@ export default function Adnane() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKey}
-                placeholder="Écrivez votre question… (Entrée pour envoyer)"
+                placeholder="اكتب سؤالك… (اضغط مفتاح الإدخال للإرسال)"
                 rows={2}
                 className="flex-1 resize-none border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20 text-gray-800 placeholder-gray-400"
               />
@@ -317,7 +317,7 @@ export default function Adnane() {
                 disabled={!input.trim() || loading}
                 className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-shm-red to-shm-purple text-white rounded-xl flex items-center justify-center hover:opacity-90 disabled:opacity-40 transition-all"
               >
-                <Send size={16} />
+                <Send size={16} className="scale-x-[-1]" />
               </button>
             </div>
           </div>

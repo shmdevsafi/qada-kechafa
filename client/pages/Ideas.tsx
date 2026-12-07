@@ -29,16 +29,16 @@ export default function Ideas() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const handleDeleteIdea = async (idea: Idea) => {
-    if (!confirm(`Supprimer définitivement l'idée "${idea.title || 'sans titre'}" ?`)) return;
+    if (!confirm(`هل تريد حذف الفكرة "${idea.title || 'بدون عنوان'}" نهائياً؟`)) return;
     setDeletingId(idea.id);
     try {
       await mutateData(`/ideas/${idea.id}`, 'DELETE');
       setIdeas((prev) => prev.filter((i) => i.id !== idea.id));
-      toast({ title: 'Idée supprimée', description: "L'idée a été supprimée définitivement." });
+      toast({ title: 'تم حذف الفكرة', description: 'تم حذف الفكرة نهائياً.' });
     } catch (err) {
       toast({
-        title: 'Erreur',
-        description: err instanceof Error ? err.message : "Impossible de supprimer l'idée",
+        title: 'خطأ',
+        description: err instanceof Error ? err.message : 'تعذّر حذف الفكرة',
         variant: 'destructive',
       });
     } finally {
@@ -56,9 +56,9 @@ export default function Ideas() {
         const data = await fetchData<Idea[]>('/ideas');
         setIdeas(data || []);
       } catch (error) {
-        const msg = error instanceof Error ? error.message : 'Erreur inconnue';
+        const msg = error instanceof Error ? error.message : 'خطأ غير معروف';
         console.error('[ERROR] Failed to fetch ideas:', msg);
-        if (!silent) setError(`Erreur lors du chargement des idées: ${msg}`);
+        if (!silent) setError(`حدث خطأ أثناء تحميل الأفكار: ${msg}`);
       } finally {
         if (!silent) setIsLoading(false);
       }
@@ -82,9 +82,9 @@ export default function Ideas() {
   });
 
   const formatDate = (dateString: string | null) => {
-    if (!dateString) return 'Date non disponible';
+    if (!dateString) return 'التاريخ غير متوفر';
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString('ar', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -95,31 +95,31 @@ export default function Ideas() {
     switch (status) {
       case 'new':
         return {
-          label: 'Nouvelle',
+          label: 'جديدة',
           color: 'bg-blue-100 text-blue-700',
           icon: Clock,
         };
       case 'in_review':
         return {
-          label: 'En examen',
+          label: 'قيد الدراسة',
           color: 'bg-yellow-100 text-yellow-700',
           icon: Clock,
         };
       case 'approved':
         return {
-          label: 'Approuvée',
+          label: 'مقبولة',
           color: 'bg-green-100 text-green-700',
           icon: CheckCircle,
         };
       case 'rejected':
         return {
-          label: 'Rejetée',
+          label: 'مرفوضة',
           color: 'bg-red-100 text-red-700',
           icon: XCircle,
         };
       default:
         return {
-          label: status || 'Statut non renseigné',
+          label: status || 'الحالة غير محددة',
           color: 'bg-gray-100 text-gray-700',
           icon: Clock,
         };
@@ -128,7 +128,7 @@ export default function Ideas() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
 
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
@@ -144,9 +144,9 @@ export default function Ideas() {
           {/* Header */}
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <h1 className="section-title">Idées Proposées</h1>
+              <h1 className="section-title">الأفكار المقترحة</h1>
               <p className="text-gray-600">
-                {filteredIdeas.length} idée{filteredIdeas.length !== 1 ? 's' : ''} au total
+                {filteredIdeas.length} فكرة في المجموع
               </p>
             </div>
           </div>
@@ -154,13 +154,13 @@ export default function Ideas() {
           {/* Search Bar */}
           <div className="mb-6">
             <div className="relative">
-              <Search className="absolute left-3 top-3 text-gray-400" size={20} />
+              <Search className="absolute start-3 top-3 text-gray-400" size={20} />
               <input
                 type="text"
-                placeholder="Rechercher une idée..."
+                placeholder="ابحث عن فكرة..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
+                className="w-full ps-10 pe-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-shm-red"
               />
             </div>
           </div>
@@ -169,7 +169,7 @@ export default function Ideas() {
           {isLoading && (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red"></div>
-              <p className="ml-2 text-gray-600">Chargement des idées...</p>
+              <p className="ms-2 text-gray-600">جارٍ تحميل الأفكار...</p>
             </div>
           )}
 
@@ -190,7 +190,7 @@ export default function Ideas() {
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
                             <h3 className="text-lg font-semibold text-gray-900">
-                              {idea.title || 'Idée sans titre'}
+                              {idea.title || 'فكرة بدون عنوان'}
                             </h3>
                             <div className={`flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full ${statusInfo.color}`}>
                               <StatusIcon size={14} />
@@ -198,7 +198,7 @@ export default function Ideas() {
                             </div>
                           </div>
                           <p className="text-gray-600 text-sm mb-3 line-clamp-2">
-                            {idea.description || 'Aucune description disponible'}
+                            {idea.description || 'لا يوجد وصف متاح'}
                           </p>
                           <time className="text-xs text-gray-500">
                             {formatDate(idea.submitted_at)}
@@ -227,8 +227,8 @@ export default function Ideas() {
                 <div className="bg-white rounded-lg shadow-md px-6 py-12 text-center">
                   <p className="text-gray-500 text-sm">
                     {searchTerm || filterStatus !== 'all'
-                      ? 'Aucune idée ne correspond à votre recherche'
-                      : 'Aucune idée proposée'}
+                      ? 'لا توجد أفكار تطابق بحثك'
+                      : 'لا توجد أفكار مقترحة'}
                   </p>
                 </div>
               )}
@@ -270,7 +270,7 @@ function EditIdeaModal({
 
   const handleSave = async () => {
     if (!title.trim()) {
-      setError('Le titre est obligatoire');
+      setError('العنوان مطلوب');
       return;
     }
     setSaving(true);
@@ -283,7 +283,7 @@ function EditIdeaModal({
       });
       onSaved(updated);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Impossible d'enregistrer");
+      setError(err instanceof Error ? err.message : 'تعذّر الحفظ');
     } finally {
       setSaving(false);
     }
@@ -293,7 +293,7 @@ function EditIdeaModal({
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-bold text-gray-900">Modifier l'idée</h2>
+          <h2 className="text-lg font-bold text-gray-900">تعديل الفكرة</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
             <X size={20} />
           </button>
@@ -301,7 +301,7 @@ function EditIdeaModal({
 
         <div className="space-y-4 mb-6">
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Titre</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1">العنوان</label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -309,7 +309,7 @@ function EditIdeaModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Description</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1">الوصف</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -318,16 +318,16 @@ function EditIdeaModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Statut</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1">الحالة</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-shm-red/20"
             >
-              <option value="new">Nouvelle</option>
-              <option value="in_review">En examen</option>
-              <option value="approved">Approuvée</option>
-              <option value="rejected">Rejetée</option>
+              <option value="new">جديدة</option>
+              <option value="in_review">قيد الدراسة</option>
+              <option value="approved">مقبولة</option>
+              <option value="rejected">مرفوضة</option>
             </select>
           </div>
         </div>
@@ -340,7 +340,7 @@ function EditIdeaModal({
           className="w-full flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-50"
         >
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-          {saving ? 'Enregistrement...' : 'Enregistrer'}
+          {saving ? 'جارٍ الحفظ...' : 'حفظ'}
         </button>
       </div>
     </div>

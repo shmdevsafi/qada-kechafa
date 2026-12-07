@@ -30,7 +30,7 @@ router.get("/", requireAuth, async (_req, res) => {
     res.json({ error: null, data });
   } catch (error) {
     console.error("Erreur liste demandes en attente:", error);
-    res.status(500).json({ error: "Erreur serveur", data: null });
+    res.status(500).json({ error: "خطأ في الخادم", data: null });
   }
 });
 
@@ -54,7 +54,7 @@ router.post("/:id/reject", requireAuth, async (req, res) => {
     res.json({ error: null });
   } catch (error) {
     console.error("Erreur refus demande:", error);
-    res.status(500).json({ error: "Erreur serveur" });
+    res.status(500).json({ error: "خطأ في الخادم" });
   }
 });
 
@@ -75,7 +75,7 @@ router.delete("/:id", requireAuth, async (req, res) => {
     res.json({ error: null });
   } catch (error) {
     console.error("Erreur suppression demande:", error);
-    res.status(500).json({ error: "Erreur serveur" });
+    res.status(500).json({ error: "خطأ في الخادم" });
   }
 });
 
@@ -100,7 +100,7 @@ router.post("/:id/accept", requireAuth, async (req, res) => {
       .single();
 
     if (fetchError || !pending) {
-      return res.status(404).json({ error: "Demande introuvable ou déjà traitée", data: null });
+      return res.status(404).json({ error: "الطلب غير موجود أو تمت معالجته بالفعل", data: null });
     }
 
     const { password: _password, status: _status, id: _id, reviewed_by_chef_id: _r, reviewed_at: _ra, created_at: _ca, updated_at: _ua, email_verified: _ev, ...memberFields } = pending;
@@ -113,7 +113,7 @@ router.post("/:id/accept", requireAuth, async (req, res) => {
 
     if (insertError || !newUser) {
       console.error("Erreur transfert vers users:", insertError);
-      return res.status(400).json({ error: insertError?.message || "Échec du transfert", data: null });
+      return res.status(400).json({ error: insertError?.message || "فشل نقل الطلب", data: null });
     }
 
     const { error: updateError } = await supabase
@@ -128,7 +128,7 @@ router.post("/:id/accept", requireAuth, async (req, res) => {
     res.json({ error: null, data: newUser });
   } catch (error) {
     console.error("Erreur acceptation demande:", error);
-    res.status(500).json({ error: "Erreur serveur", data: null });
+    res.status(500).json({ error: "خطأ في الخادم", data: null });
   }
 });
 
@@ -143,7 +143,7 @@ router.post("/:id/documents", requireAuth, async (req, res) => {
     const supabase = getServerSupabase();
     const { cardPdf, sheetPdf } = req.body ?? {};
     if (typeof cardPdf !== "string" || typeof sheetPdf !== "string") {
-      return res.status(400).json({ error: "Documents manquants", data: null });
+      return res.status(400).json({ error: "المستندات مفقودة", data: null });
     }
 
     const { data: pending, error: fetchError } = await supabase
@@ -154,7 +154,7 @@ router.post("/:id/documents", requireAuth, async (req, res) => {
       .single();
 
     if (fetchError || !pending) {
-      return res.status(404).json({ error: "Demande introuvable ou déjà traitée", data: null });
+      return res.status(404).json({ error: "الطلب غير موجود أو تمت معالجته بالفعل", data: null });
     }
 
     const folder = `members/${pending.generated_id}`;
@@ -169,7 +169,7 @@ router.post("/:id/documents", requireAuth, async (req, res) => {
 
     if (cardUpload.error || sheetUpload.error) {
       console.error("Erreur upload documents membre:", cardUpload.error || sheetUpload.error);
-      return res.status(500).json({ error: "Échec de l'upload des documents", data: null });
+      return res.status(500).json({ error: "فشل رفع المستندات", data: null });
     }
 
     const [cardSigned, sheetSigned] = await Promise.all([
@@ -179,7 +179,7 @@ router.post("/:id/documents", requireAuth, async (req, res) => {
 
     if (cardSigned.error || sheetSigned.error || !cardSigned.data || !sheetSigned.data) {
       console.error("Erreur liens signés documents:", cardSigned.error || sheetSigned.error);
-      return res.status(500).json({ error: "Impossible de générer les liens des documents", data: null });
+      return res.status(500).json({ error: "تعذّر إنشاء روابط المستندات", data: null });
     }
 
     res.json({
@@ -188,7 +188,7 @@ router.post("/:id/documents", requireAuth, async (req, res) => {
     });
   } catch (error) {
     console.error("Erreur documents demande:", error);
-    res.status(500).json({ error: "Erreur serveur", data: null });
+    res.status(500).json({ error: "خطأ في الخادم", data: null });
   }
 });
 

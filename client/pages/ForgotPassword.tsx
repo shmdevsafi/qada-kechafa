@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, AlertCircle, CheckCircle, ArrowLeft } from 'lucide-react';
+import { Mail, AlertCircle, CheckCircle, ArrowRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 export default function ForgotPassword() {
@@ -16,7 +16,7 @@ export default function ForgotPassword() {
 
     try {
       if (!email) {
-        setError('Veuillez entrer votre adresse email');
+        setError('يُرجى إدخال بريدك الإلكتروني');
         return;
       }
 
@@ -25,13 +25,13 @@ export default function ForgotPassword() {
       });
 
       if (resetError) {
-        setError(resetError.message || 'Erreur lors de l\'envoi du lien');
+        setError(resetError.message || 'حدث خطأ أثناء إرسال الرابط');
         return;
       }
 
       setSuccess(true);
     } catch (err) {
-      setError('Erreur lors de l\'envoi du lien de réinitialisation');
+      setError('حدث خطأ أثناء إرسال رابط إعادة التعيين');
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -49,20 +49,20 @@ export default function ForgotPassword() {
               alt="SHM Logo"
               className="w-24 h-24 mx-auto mb-4"
             />
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Mot de passe oublié</h1>
-            <p className="text-gray-600">Réinitialisez votre mot de passe</p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">نسيت كلمة المرور</h1>
+            <p className="text-gray-600">أعد تعيين كلمة المرور الخاصة بك</p>
           </div>
 
           {success ? (
             <div className="space-y-4">
               <div className="p-6 bg-green-50 border border-green-200 rounded-lg text-center">
                 <CheckCircle className="text-green-600 mx-auto mb-3" size={48} />
-                <h2 className="text-lg font-semibold text-green-900 mb-2">Lien envoyé!</h2>
+                <h2 className="text-lg font-semibold text-green-900 mb-2">تم إرسال الرابط!</h2>
                 <p className="text-green-700 text-sm mb-4">
-                  Consultez votre email pour le lien de réinitialisation de mot de passe.
+                  تفقّد بريدك الإلكتروني للحصول على رابط إعادة تعيين كلمة المرور.
                 </p>
                 <p className="text-green-600 text-xs">
-                  Le lien expirera dans 24 heures.
+                  ستنتهي صلاحية الرابط خلال 24 ساعة.
                 </p>
               </div>
 
@@ -70,8 +70,8 @@ export default function ForgotPassword() {
                 to="/login"
                 className="flex items-center justify-center gap-2 w-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-semibold py-2 px-4 rounded-lg transition-colors"
               >
-                <ArrowLeft size={20} />
-                Retour à la connexion
+                <ArrowRight size={20} />
+                العودة إلى تسجيل الدخول
               </Link>
             </div>
           ) : (
@@ -88,19 +88,19 @@ export default function ForgotPassword() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Adresse email
+                    البريد الإلكتروني
                   </label>
                   <p className="text-xs text-gray-500 mb-3">
-                    Entrez l'email associé à votre compte. Nous vous enverrons un lien pour réinitialiser votre mot de passe.
+                    أدخل البريد المرتبط بحسابك، وسنرسل إليك رابطاً لإعادة تعيين كلمة المرور.
                   </p>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-3 text-gray-400" size={20} />
+                    <Mail className="absolute start-3 top-3 text-gray-400" size={20} />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="chef@shm.org"
-                      className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-shm-red focus:border-transparent outline-none transition"
+                      className="w-full ps-10 pe-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-shm-red focus:border-transparent outline-none transition"
                     />
                   </div>
                 </div>
@@ -111,7 +111,7 @@ export default function ForgotPassword() {
                   disabled={isLoading}
                   className="w-full bg-gradient-to-r from-shm-red to-shm-purple text-white font-semibold py-2 px-4 rounded-lg hover:shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isLoading ? 'Envoi en cours...' : 'Envoyer le lien'}
+                  {isLoading ? 'جارٍ الإرسال...' : 'إرسال الرابط'}
                 </button>
               </form>
 
@@ -121,8 +121,8 @@ export default function ForgotPassword() {
                   to="/login"
                   className="flex items-center justify-center gap-2 text-shm-red hover:text-shm-purple transition-colors text-sm font-semibold"
                 >
-                  <ArrowLeft size={16} />
-                  Retour à la connexion
+                  <ArrowRight size={16} />
+                  العودة إلى تسجيل الدخول
                 </Link>
               </div>
             </>

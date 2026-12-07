@@ -32,7 +32,7 @@ export default function Account() {
         const currentChef = await getCurrentChef();
         
         if (!currentChef || !currentChef.cin) {
-          setError('Aucun utilisateur connecté');
+          setError('لا يوجد مستخدم مسجّل الدخول');
           return;
         }
 
@@ -42,7 +42,7 @@ export default function Account() {
         }
       } catch (err) {
         console.error('Error fetching profile:', err);
-        setError('Impossible de charger le profil');
+        setError('تعذّر تحميل الملف الشخصي');
       } finally {
         setIsLoading(false);
       }
@@ -53,24 +53,24 @@ export default function Account() {
 
   const profileFields = [
     {
-      label: 'Nom',
+      label: 'اسم العائلة',
       value: profile?.last_name || '-',
       icon: User,
     },
     {
-      label: 'Prénom',
+      label: 'الاسم الأول',
       value: profile?.first_name || '-',
       icon: User,
     },
     {
-      label: 'Numéro CIN',
+      label: 'رقم البطاقة الوطنية',
       value: profile?.cin || '-',
       icon: IdCard,
     },
     {
-      label: 'Date de naissance',
+      label: 'تاريخ الميلاد',
       value: profile?.date_of_birth
-        ? new Date(profile.date_of_birth).toLocaleDateString('fr-FR', {
+        ? new Date(profile.date_of_birth).toLocaleDateString('ar', {
             year: 'numeric',
             month: 'long',
             day: 'numeric',
@@ -79,12 +79,12 @@ export default function Account() {
       icon: Calendar,
     },
     {
-      label: 'Téléphone',
+      label: 'الهاتف',
       value: profile?.phone || '-',
       icon: Phone,
     },
     {
-      label: 'Email',
+      label: 'البريد الإلكتروني',
       value: profile?.email || '-',
       icon: Mail,
     },
@@ -92,7 +92,7 @@ export default function Account() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="Chef Principal" />
+      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} userName="القائد الرئيسي" />
 
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
@@ -100,8 +100,8 @@ export default function Account() {
         <main className="flex-1 container mx-auto px-4 py-8">
           {/* Header */}
           <div className="mb-8">
-            <h1 className="section-title">Mon Compte</h1>
-            <p className="text-gray-600">Visualisez et gérez votre profil</p>
+            <h1 className="section-title">حسابي</h1>
+            <p className="text-gray-600">اطّلع على ملفك الشخصي وأدِره</p>
           </div>
 
           {/* Error Message */}
@@ -115,7 +115,7 @@ export default function Account() {
           {isLoading && (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-shm-red"></div>
-              <p className="ml-2 text-gray-600">Chargement du profil...</p>
+              <p className="ms-2 text-gray-600">جارٍ تحميل الملف الشخصي...</p>
             </div>
           )}
 
@@ -131,14 +131,14 @@ export default function Account() {
                   <h2 className="text-3xl font-bold text-gray-900">
                     {profile.first_name} {profile.last_name}
                   </h2>
-                  <p className="text-gray-600 mt-1">Chef SHM</p>
+                  <p className="text-gray-600 mt-1">قائد SHM</p>
                 </div>
                 <button
                   onClick={() => setEditing(true)}
                   className="flex items-center gap-2 px-4 py-2 border border-shm-red text-shm-red rounded-lg text-sm font-medium hover:bg-red-50 transition-colors"
                 >
                   <Edit size={16} />
-                  Modifier
+                  تعديل
                 </button>
               </div>
 
@@ -211,9 +211,9 @@ function EditAccountModal({
         email: email.trim(),
       });
       onSaved(updated);
-      toast({ title: 'Profil mis à jour', description: 'Vos informations ont été enregistrées.' });
+      toast({ title: 'تم تحديث الملف الشخصي', description: 'تم حفظ معلوماتك.' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Impossible d'enregistrer");
+      setError(err instanceof Error ? err.message : "تعذّر الحفظ");
     } finally {
       setSaving(false);
     }
@@ -223,19 +223,19 @@ function EditAccountModal({
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-bold text-gray-900">Modifier mes informations</h2>
+          <h2 className="text-lg font-bold text-gray-900">تعديل معلوماتي</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
             <X size={20} />
           </button>
         </div>
 
         <p className="text-xs text-gray-500 mb-4">
-          Seuls le téléphone et l'email peuvent être modifiés ici. Pour le reste de votre fiche (nom, CIN), contactez l'administrateur.
+          يمكن تعديل الهاتف والبريد الإلكتروني فقط من هنا. أما باقي بيانات ملفك (الاسم ورقم البطاقة) فتواصل مع المسؤول.
         </p>
 
         <div className="space-y-4 mb-6">
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Téléphone</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1">الهاتف</label>
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -243,7 +243,7 @@ function EditAccountModal({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Email</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1">البريد الإلكتروني</label>
             <input
               type="email"
               value={email}
@@ -261,7 +261,7 @@ function EditAccountModal({
           className="w-full flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-50"
         >
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-          {saving ? 'Enregistrement...' : 'Enregistrer'}
+          {saving ? 'جارٍ الحفظ...' : 'حفظ'}
         </button>
       </div>
     </div>
