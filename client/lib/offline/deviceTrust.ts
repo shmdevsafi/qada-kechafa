@@ -124,9 +124,7 @@ export function decodeEnvelopePayloadUnsafe(
  * a sync batch is accepted or a fresh session JWT is minted. Offline
  * trust only ever grants READ access to already-cached data plus the
  * ability to QUEUE writes locally; it never itself authorizes a
- * write to Supabase — see syncQueue.ts, which always requires a
- * successful server-side verification before anything queued is
- * persisted.
+ * write to Supabase.
  */
 export async function isDeviceTrusted(chefId: string): Promise<boolean> {
   const stored = await getStoredDeviceTrust();

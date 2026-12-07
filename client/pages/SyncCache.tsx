@@ -1,50 +1,24 @@
 import { useEffect, useState, useCallback } from 'react';
-import { RefreshCw, UploadCloud, CheckCircle2, Clock, WifiOff, FileText } from 'lucide-react';
+import { RefreshCw, UploadCloud, FileText } from 'lucide-react';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
 import Footer from '../components/Footer';
-import { getQueueLength, flushQueue, type FlushSummary } from '../lib/offline/syncQueue';
-import { getScanQueueLength, flushScanQueue } from '../lib/offline/scanQueue';
-import { getCachedMembers, getMembersLastSyncedAt, downloadMembersForOffline } from '../lib/offline/membersCache';
-import { getCachedSessions, getSessionsLastSyncedAt, downloadRelevantSessionsForOffline } from '../lib/offline/sessionsCache';
 import { getCachedReports, getReportsLastSyncedAt, downloadReportsForOffline } from '../lib/offline/reportsCache';
 
 export default function SyncCache() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [queueLength, setQueueLength] = useState(0);
-  const [memberCount, setMemberCount] = useState(0);
-  const [sessionCount, setSessionCount] = useState(0);
   const [reportCount, setReportCount] = useState(0);
-  const [membersSyncedAt, setMembersSyncedAt] = useState<Date | null>(null);
-  const [sessionsSyncedAt, setSessionsSyncedAt] = useState<Date | null>(null);
   const [reportsSyncedAt, setReportsSyncedAt] = useState<Date | null>(null);
   const [loading, setLoading] = useState(true);
-  const [syncing, setSyncing] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
-  const [lastResult, setLastResult] = useState<FlushSummary | null>(null);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [queue, scanQueue, members, sessions, reports, membersSync, sessionsSync, reportsSync] =
-        await Promise.all([
-          getQueueLength(),
-          getScanQueueLength(),
-          getCachedMembers(),
-          getCachedSessions(),
-          getCachedReports(),
-          getMembersLastSyncedAt(),
-          getSessionsLastSyncedAt(),
-          getReportsLastSyncedAt(),
-        ]);
-      setQueueLength(queue + scanQueue);
-      setMemberCount(members.length);
-      setSessionCount(sessions.length);
+      const [reports, reportsSync] = await Promise.all([getCachedReports(), getReportsLastSyncedAt()]);
       setReportCount(reports.length);
-      setMembersSyncedAt(membersSync);
-      setSessionsSyncedAt(sessionsSync);
       setReportsSyncedAt(reportsSync);
     } finally {
       setLoading(false);
@@ -63,29 +37,12 @@ export default function SyncCache() {
     };
   }, [load]);
 
-  const handleSyncNow = async () => {
-    setSyncing(true);
-    try {
-      await flushScanQueue();
-      const result = await flushQueue();
-      setLastResult(result);
-    } finally {
-      setSyncing(false);
-      await load();
-    }
-  };
-
   const handleDownloadNow = async () => {
     setDownloading(true);
     setDownloadError(null);
     try {
-      const [members, sessions, reports] = await Promise.all([
-        downloadMembersForOffline(),
-        downloadRelevantSessionsForOffline(),
-        downloadReportsForOffline(),
-      ]);
-      const firstError = members.error || sessions.error || reports.error;
-      if (firstError) setDownloadError(firstError);
+      const reports = await downloadReportsForOffline();
+      if (reports.error) setDownloadError(reports.error);
     } finally {
       setDownloading(false);
       await load();
@@ -129,7 +86,7 @@ export default function SyncCache() {
                 className="flex items-center gap-2 bg-shm-red text-white font-semibold px-4 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed hover:bg-shm-red/90"
               >
                 <UploadCloud size={16} className={downloading ? 'animate-pulse' : ''} />
-                {downloading ? 'جارٍ التحميل...' : 'تحميل الكل'}
+                {downloading ? 'جارٍ التحميل...' : 'تحميل التقارير'}
               </button>
             </div>
           </div>
@@ -140,93 +97,22 @@ export default function SyncCache() {
             </div>
           )}
 
-          {/* Cache membres, séances, rapports */}
-          <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mb-4">
-            <h2 className="font-bold text-gray-900 mb-4">البيانات المتاحة بدون اتصال</h2>
-            <div className="space-y-3">
-              {[
-                {
-                  label: 'الأعضاء',
-                  count: memberCount,
-                  syncedAt: membersSyncedAt,
-                  unit: { one: 'عضو', many: 'أعضاء' },
-                },
-                {
-                  label: 'الجلسات',
-                  count: sessionCount,
-                  syncedAt: sessionsSyncedAt,
-                  unit: { one: 'جلسة', many: 'جلسات' },
-                },
-                {
-                  label: 'التقارير',
-                  count: reportCount,
-                  syncedAt: reportsSyncedAt,
-                  unit: { one: 'تقرير', many: 'تقارير' },
-                },
-              ].map(({ label, count, syncedAt, unit }) => (
-                <div key={label} className="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
-                  <div className="flex items-center gap-3">
-                    <FileText size={18} className="text-shm-red flex-shrink-0" />
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">{label}</p>
-                      <p className="text-xs text-gray-500">
-                        آخر مزامنة: {formatSyncDate(syncedAt)}
-                      </p>
-                    </div>
-                  </div>
-                  <span className={`text-sm font-bold ${count > 0 ? 'text-emerald-600' : 'text-gray-400'}`}>
-                    {count} {count === 1 ? unit.one : unit.many}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* File de présences */}
           <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h2 className="font-bold text-gray-900">الحضور بانتظار الإرسال</h2>
-                <p className="text-sm text-gray-500">
-                  {queueLength === 0
-                    ? 'كل شيء متزامن.'
-                    : `${queueLength} سجل حضور محفوظ محلياً.`}
-                </p>
+            <h2 className="font-bold text-gray-900 mb-4">البيانات المتاحة بدون اتصال</h2>
+            <div className="flex items-center justify-between py-3">
+              <div className="flex items-center gap-3">
+                <FileText size={18} className="text-shm-red flex-shrink-0" />
+                <div>
+                  <p className="font-medium text-gray-900 text-sm">التقارير</p>
+                  <p className="text-xs text-gray-500">
+                    آخر مزامنة: {formatSyncDate(reportsSyncedAt)}
+                  </p>
+                </div>
               </div>
-              {queueLength === 0 ? (
-                <CheckCircle2 className="text-emerald-500" size={28} />
-              ) : (
-                <Clock className="text-amber-500" size={28} />
-              )}
+              <span className={`text-sm font-bold ${reportCount > 0 ? 'text-emerald-600' : 'text-gray-400'}`}>
+                {reportCount} {reportCount === 1 ? 'تقرير' : 'تقارير'}
+              </span>
             </div>
-
-            {!isOnline && queueLength > 0 && (
-              <p className="flex items-center gap-1.5 text-xs text-amber-600 mb-4">
-                <WifiOff size={14} />
-                لا يوجد اتصال — سيتم الإرسال تلقائياً عند عودة الشبكة.
-              </p>
-            )}
-
-            <button
-              onClick={handleSyncNow}
-              disabled={syncing || queueLength === 0}
-              className="w-full flex items-center justify-center gap-2 bg-shm-red text-white font-semibold py-3 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed hover:bg-shm-red/90"
-            >
-              <UploadCloud size={18} className={syncing ? 'animate-pulse' : ''} />
-              {syncing ? 'جارٍ الإرسال...' : 'مزامنة الآن'}
-            </button>
-
-            {lastResult && (
-              <div className="mt-4 text-xs text-gray-500 flex flex-wrap gap-x-4 gap-y-1">
-                <span>المرسلة: {lastResult.accepted}</span>
-                <span>المكررة: {lastResult.duplicates}</span>
-                <span>المستبدلة: {lastResult.superseded}</span>
-                <span>الأخطاء: {lastResult.errors}</span>
-                {lastResult.networkFailure && (
-                  <span className="text-amber-600">لا يوجد اتصال وقت الإرسال</span>
-                )}
-              </div>
-            )}
           </div>
         </main>
       </div>

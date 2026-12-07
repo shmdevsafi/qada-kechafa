@@ -1,25 +1,25 @@
 /**
  * Minimal IndexedDB wrapper for Qada's offline store.
  *
- * v4: ajout du store "reports" pour le cache hors-ligne de la liste
- * des rapports (liste générale uniquement, pas le détail).
- * v5: ajout du store "scanQueue" (passages de badge horodatés, sans séance).
- * Le bump de version force l'exécution de onupgradeneeded sur tous
- * les appareils existants — les stores déjà présents sont protégés
- * par les guards `if (!contains(...))`.
+ * v6 : ne conserve plus que le cache des rapports. Les magasins
+ * membres, séances, présences et badges sont supprimés à la mise à
+ * niveau pour ne laisser aucune donnée personnelle sur l'appareil.
  */
 
 const DB_NAME = "qada-offline";
-const DB_VERSION = 5;
+const DB_VERSION = 6;
+
+const OBSOLETE_STORES = [
+  "members",
+  "sessions",
+  "attendanceQueue",
+  "attendanceCache",
+  "membershipQueue",
+  "scanQueue",
+] as const;
 
 export const STORES = {
-  members: "members",
-  sessions: "sessions",
   reports: "reports",
-  attendanceQueue: "attendanceQueue",
-  attendanceCache: "attendanceCache",
-  membershipQueue: "membershipQueue",
-  scanQueue: "scanQueue",
   meta: "meta",
 } as const;
 
@@ -41,32 +41,13 @@ function openDb(): Promise<IDBDatabase> {
     request.onupgradeneeded = () => {
       const db = request.result;
 
-      if (!db.objectStoreNames.contains(STORES.members)) {
-        db.createObjectStore(STORES.members, { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains(STORES.sessions)) {
-        db.createObjectStore(STORES.sessions, { keyPath: "id" });
+      for (const name of OBSOLETE_STORES) {
+        if (db.objectStoreNames.contains(name)) {
+          db.deleteObjectStore(name);
+        }
       }
       if (!db.objectStoreNames.contains(STORES.reports)) {
         db.createObjectStore(STORES.reports, { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains(STORES.attendanceQueue)) {
-        db.createObjectStore(STORES.attendanceQueue, {
-          keyPath: "client_op_id",
-        });
-      }
-      if (!db.objectStoreNames.contains(STORES.attendanceCache)) {
-        db.createObjectStore(STORES.attendanceCache, { keyPath: "key" });
-      }
-      if (!db.objectStoreNames.contains(STORES.membershipQueue)) {
-        db.createObjectStore(STORES.membershipQueue, {
-          keyPath: "client_op_id",
-        });
-      }
-      if (!db.objectStoreNames.contains(STORES.scanQueue)) {
-        db.createObjectStore(STORES.scanQueue, {
-          keyPath: "client_op_id",
-        });
       }
       if (!db.objectStoreNames.contains(STORES.meta)) {
         db.createObjectStore(STORES.meta, { keyPath: "key" });
@@ -118,28 +99,6 @@ export async function idbPut<T>(storeName: StoreName, value: T): Promise<void> {
   await withStore(storeName, "readwrite", (store) => store.put(value));
 }
 
-export async function idbPutAll<T>(
-  storeName: StoreName,
-  values: T[],
-): Promise<void> {
-  const db = await openDb();
-  await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(storeName, "readwrite");
-    const store = tx.objectStore(storeName);
-    for (const value of values) store.put(value as any);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error ?? new Error("Transaction aborted"));
-  });
-}
-
-export async function idbDelete(
-  storeName: StoreName,
-  key: IDBValidKey,
-): Promise<void> {
-  await withStore(storeName, "readwrite", (store) => store.delete(key));
-}
-
 export async function idbReplaceAll<T>(
   storeName: StoreName,
   values: T[],
@@ -154,8 +113,4 @@ export async function idbReplaceAll<T>(
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error ?? new Error("Transaction aborted"));
   });
-}
-
-export async function idbClear(storeName: StoreName): Promise<void> {
-  await withStore(storeName, "readwrite", (store) => store.clear());
 }

@@ -1,7 +1,6 @@
 import {
-  X, LogOut, Home, User, Users, FileText, Calendar,
-  Lightbulb, QrCode, ClipboardList, UserCog, DatabaseZap,
-  UserCheck, Bot, ChevronLeft, FilePlus2, PanelRightClose, PanelRightOpen,
+  X, LogOut, Home, User, FileText,
+  DatabaseZap, ChevronLeft, FilePlus2, PanelRightClose, PanelRightOpen,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -17,17 +16,9 @@ const COLLAPSED_STORAGE_KEY = 'sidebar:collapsed';
 const menuItems = [
   { icon: Home,          label: 'لوحة التحكم',          href: '/dashboard' },
   { icon: User,          label: 'حسابي',                href: '/account' },
-  { icon: Users,         label: 'حسابات الأعضاء',       href: '/members' },
-  { icon: UserCheck,     label: 'الطلبات المعلقة',      href: '/pending-registrations' },
   { icon: FileText,      label: 'التقارير',             href: '/reports' },
   { icon: FilePlus2,     label: 'مستند جديد',           href: '/nouveau-document' },
-  { icon: Bot,           label: 'Adnane.ai',            href: '/adnane' },
-  { icon: Calendar,      label: 'الجلسات',              href: '/sessions' },
-  { icon: QrCode,        label: 'مسح الحضور',           href: '/attendance-scan' },
   { icon: DatabaseZap,   label: 'مساحة التخزين',        href: '/sync-cache' },
-  { icon: ClipboardList, label: 'العضوية',              href: '/membership' },
-  { icon: UserCog,       label: 'إدارة العضوية',        href: '/membership/manage' },
-  { icon: Lightbulb,     label: 'صندوق الأفكار',        href: '/ideas' },
 ];
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {

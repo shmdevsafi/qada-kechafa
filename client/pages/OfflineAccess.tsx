@@ -37,7 +37,7 @@ export default function OfflineAccess() {
       });
     }
 
-    navigate('/attendance-scan');
+    navigate('/reports');
   }
 
   return (
@@ -53,7 +53,7 @@ export default function OfflineAccess() {
             الوصول الميداني بدون اتصال
           </h1>
           <p className="text-center text-sm text-gray-600 mb-6">
-            أدخل مفتاح الفريق للوصول إلى الأعضاء وماسح الحضور دون الحاجة إلى حساب فردي.
+            أدخل مفتاح الفريق للوصول إلى التقارير دون الحاجة إلى حساب فردي.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -93,7 +93,7 @@ export default function OfflineAccess() {
           <div className="mt-6 flex items-start gap-2 rounded-lg bg-blue-50 border border-blue-200 p-3">
             <ShieldCheck className="text-blue-600 flex-shrink-0 mt-0.5" size={16} />
             <p className="text-xs text-blue-800">
-              يتيح هذا الوضع الوصول إلى الأعضاء والحضور لكامل الفريق دون تحديد الشخص الذي نفّذ كل إجراء بعينه. للوصول الشخصي والمتابعة الفردية، استخدم حساب القائد الخاص بك.
+            يتيح هذا الوضع الوصول إلى التقارير لكامل الفريق دون تحديد الشخص الذي نفّذ كل إجراء بعينه. للوصول الشخصي والمتابعة الفردية، استخدم حساب القائد الخاص بك.
             </p>
           </div>
 

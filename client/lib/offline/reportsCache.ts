@@ -3,12 +3,12 @@
  * Pas de détail de rapport (pdf, contenu complet) : juste ce qu'il
  * faut pour afficher la liste Reports.tsx en mode hors-ligne.
  *
- * Même pattern que membersCache.ts : remplacement complet à chaque
- * sync, lecture IndexedDB locale en toutes circonstances.
+ * Remplacement complet à chaque sync, lecture IndexedDB locale en
+ * toutes circonstances.
  */
 
 import { fetchData } from "../api";
-import { idbGetAll, idbReplaceAll, idbPut, STORES } from "./db";
+import { idbGet, idbGetAll, idbReplaceAll, idbPut, STORES } from "./db";
 
 export interface CachedReport {
   id: string;
@@ -64,7 +64,6 @@ export async function getCachedReports(): Promise<CachedReport[]> {
 }
 
 export async function getReportsLastSyncedAt(): Promise<Date | null> {
-  const { idbGet } = await import("./db");
   const meta = await idbGet<{ key: string; value: string }>(
     STORES.meta,
     LAST_REPORTS_SYNC_KEY,

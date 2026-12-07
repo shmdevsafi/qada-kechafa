@@ -3,8 +3,7 @@
  * dépôt qada n'a pas les paquets @capacitor/filesystem ni
  * @capacitor/share (voir package.json), donc on garde uniquement le
  * chemin navigateur (téléchargement direct + partage Web Share API
- * quand disponible), identique à ce que fait déjà
- * PendingRegistrations.tsx pour les PDF carte/fiche.
+ * quand disponible).
  */
 
 export const blobToBase64 = (blob: Blob) =>

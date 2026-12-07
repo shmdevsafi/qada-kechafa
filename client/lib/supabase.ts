@@ -35,34 +35,6 @@ export type Database = {
           password_hash: string;
         };
       };
-      member_profiles: {
-        Row: {
-          id: string;
-          generated_id: string | null;
-          first_name: string | null;
-          last_name: string | null;
-          birth_date: string | null;
-          age: number | null;
-          gender: string | null;
-          patrol_name: string | null;
-          role_name: string | null;
-          is_high_patrol: boolean | null;
-          user_phone: string | null;
-          guardian_first_name: string | null;
-          guardian_last_name: string | null;
-          guardian_relationship: string | null;
-          guardian_cin: string | null;
-          father_phone: string | null;
-          mother_phone: string | null;
-          home_phone: string | null;
-          additional_info: string | null;
-          pdf_url: string | null;
-          qr_code_url: string | null;
-          documents_generated_at: string | null;
-          created_at: string;
-          updated_at: string;
-        };
-      };
       reports: {
         Row: {
           id: string;
@@ -86,42 +58,6 @@ export type Database = {
           unit_logo: string | null;
         };
       };
-      sessions: {
-        Row: {
-          id: string;
-          title: string | null;
-          date_time: string | null;
-          location: string | null;
-          target_audience: string | null;
-          objective: string | null;
-          methodology_original: string | null;
-          methodology_reformulated: string | null;
-          pdf_url: string | null;
-          created_at: string;
-          methodology: string | null;
-          logos: string[] | null;
-          unit_logo: string | null;
-          participants_boys: number | null;
-          participants_girls: number | null;
-          leaders_count: number | null;
-          evaluation_positive: string | null;
-          evaluation_negative: string | null;
-          recommendations: string | null;
-        };
-      };
-      ideas: {
-        Row: {
-          id: string;
-          title: string | null;
-          description: string | null;
-          budget_estimate: number | null;
-          requirements: string | null;
-          status: string | null;
-          admin_notes: string | null;
-          submitted_at: string | null;
-          updated_at: string | null;
-        };
-      };
       daily_camp_reports: {
         Row: {
           id: string;
@@ -133,15 +69,6 @@ export type Database = {
           nutrition_rating: string | null;
           relationships_rating: string | null;
           general_notes: string | null;
-          created_at: string;
-          updated_at: string;
-        };
-      };
-      patrols: {
-        Row: {
-          id: number;
-          name: string;
-          description: string | null;
           created_at: string;
           updated_at: string;
         };

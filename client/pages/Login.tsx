@@ -136,9 +136,9 @@ export default function Login() {
 
         console.log('[DEBUG LOGIN] Authentification réussie! Redirection...');
 
-        // Kick off the initial offline sync (member roster + relevant
-        // sessions) in the background. Deliberately not awaited: the
-        // chef shouldn't wait on a full member-list download before
+        // Kick off the initial offline sync (reports cache) in the
+        // background. Deliberately not awaited: the
+        // chef shouldn't wait on a download before
         // seeing the dashboard, and if it fails (e.g. flaky network
         // right after login) the app still works normally online —
         // it'll just retry on the next reconnect (see

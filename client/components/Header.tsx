@@ -1,33 +1,19 @@
 import { useEffect, useState } from 'react';
-import { LogOut, Menu, Bell } from 'lucide-react';
+import { LogOut, Menu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { logoutChef, getCurrentChef } from '../lib/authService';
-import { getStoredChefToken } from '../lib/sessionStore';
-import { API_BASE_URL } from '../lib/apiConfig';
 
 interface HeaderProps { onMenuClick: () => void; userName?: string; }
 
 export default function Header({ onMenuClick }: HeaderProps) {
   const [displayName, setDisplayName] = useState('القائد');
   const [chefRole, setChefRole] = useState<string | undefined>(undefined);
-  const [pendingCount, setPendingCount] = useState(0);
   useEffect(() => {
     let cancelled = false;
     getCurrentChef().then((chef) => {
       if (!cancelled) { setDisplayName(chef?.firstName || 'القائد'); setChefRole(chef?.role); }
     });
-    const fetchPending = async () => {
-      try {
-        const token = await getStoredChefToken();
-        if (!token) return;
-        const res = await fetch(`${API_BASE_URL}/api/pending-registrations`, { headers: { Authorization: `Bearer ${token}` } });
-        const json = await res.json();
-        if (!cancelled && json.data) setPendingCount(json.data.length);
-      } catch { /* Ignorer en cas de hors-ligne */ }
-    };
-    fetchPending();
-    const interval = setInterval(fetchPending, 60000);
-    return () => { cancelled = true; clearInterval(interval); };
+    return () => { cancelled = true; };
   }, []);
   const handleLogout = async () => { await logoutChef(); window.location.href = '/login'; };
   return (
@@ -42,10 +28,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
           <Link to="/account" className="text-white hover:text-gray-200 transition-colors font-medium text-sm">حسابي</Link>
         </nav></div>
         <div className="flex items-center gap-3">
-          <Link to="/pending-registrations" className="relative text-white hover:bg-white/10 p-2 rounded-lg transition-all duration-200" title="الأعضاء الذين يطلبون الوصول">
-            <Bell size={20} />
-            {pendingCount > 0 && <span className="absolute -top-1 -end-1 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-bounce">{pendingCount}</span>}
-          </Link>
           <div className="hidden md:flex items-center gap-3"><div className="text-end">
             <p className="text-white font-semibold text-sm">{displayName}</p><p className="text-white/70 text-xs">{chefRole === 'main' ? 'القائد الرئيسي' : 'القائد'}</p>
           </div><button onClick={handleLogout} className="text-white hover:bg-white/10 p-2 rounded-lg transition-all duration-200" title="تسجيل الخروج"><LogOut size={20} /></button></div>
